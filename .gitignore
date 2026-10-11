@@ -31,3 +31,6 @@ Thumbs.db
 
 # cotizaciones reales de la empresa (confidencial, solo local)
 nueva cotización/
+
+# capturas para presentaciones (pueden tener datos reales): solo local
+capturas_ppt/
