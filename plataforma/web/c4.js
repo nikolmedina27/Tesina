@@ -11,7 +11,7 @@ async function vModelo() {
   const num = (x, dec = 2) => x == null ? '—' : x.toFixed(dec);
   const cls = (x, malo) => x == null ? '' : malo(x) ? 'roj' : 'ver';
   const estado = a ? `<div class="semaforo ROJO" style="margin-bottom:14px"><span class="luz"></span><div><b>Alerta de reentrenamiento #${a.id}</b> (${esc(a.fecha)}): ${esc(a.motivo)}. Se recomienda reentrenar el modelo.</div></div>`
-    : e.faltan > 0 ? `<div class="semaforo AMBAR" style="margin-bottom:14px"><span class="luz"></span><div><b>Esperando datos:</b> hay ${e.n_proyectos} proyecto(s) cerrado(s) con tareo desde el último entrenamiento; la regla se evalúa con ${u.min_proyectos} como mínimo (faltan ${e.faltan}).</div></div>`
+    : e.faltan > 0 ? `<div class="semaforo AMBAR" style="margin-bottom:14px"><span class="luz"></span><div><b>Esperando datos:</b> hay ${e.n_proyectos} proyecto(s) cerrado(s) con tareo desde el último entrenamiento; la regla se evalúa con ${u.min_proyectos} como mínimo (faltan ${e.faltan}).<br>${puede(REENTRENAN_C4) ? `El botón <b>Reentrenar</b> (arriba a la derecha) se activa en cuanto haya al menos un proyecto cerrado nuevo con tareo.` : 'Reentrenar lo hace el jefe de taller, el cotizador o gerencia.'}</div></div>`
       : `<div class="semaforo VERDE" style="margin-bottom:14px"><span class="luz"></span><div><b>Modelo vigente:</b> Md y PICP dentro de los umbrales con ${e.n_proyectos} proyectos cerrados.</div></div>`;
   m.innerHTML = `${estado}
   <div class="kpis">
