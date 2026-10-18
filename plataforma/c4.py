@@ -113,11 +113,12 @@ def registrar(app, plat, usuario_actual, requiere, actividad, motor, proy_de, ti
             p.commit()
             activa = p.execute('SELECT * FROM alerta_reentreno WHERE atendida=0 ORDER BY id DESC LIMIT 1').fetchone()
         return dict(evaluacion=ev, sin_tareo=sin_tareo, alerta=dict(activa) if activa else None,
-                    modelo=dict(version=v['id'] if v else 0, desde=v['creado_en'] if v else None, n_simulados=motor.n_entreno,
+                    modelo=dict(version=v['id'] if v else 0, desde=v['creado_en'] if v else None, hasta=v['hasta'] if v else None, n_reales_v=v['n_reales'] if v else 0, n_simulados=motor.n_entreno,
                                 n_reales=getattr(motor, 'n_reales', 0), descripcion=(f'v{v["id"]}: 25 simulados (M2) + {v["n_reales"]} reales'
                                                                                   if v else 'inicial: 25 proyectos simulados (M2)')),
                     umbrales=dict(md=UMBRAL_MD, picp=UMBRAL_PICP, min_proyectos=MIN_PROYECTOS),
-                    versiones=[dict(x) for x in p.execute('''SELECT m.*, us.nombre usuario FROM modelo_version m LEFT JOIN usuario us ON us.id=m.usuario_id
+                    versiones=[dict(x) for x in p.execute('''SELECT m.id, datetime(m.creado_en, 'localtime') creado_en, m.motivo, m.hasta, m.n_reales, m.error_inicial, us.nombre usuario
+                                                             FROM modelo_version m LEFT JOIN usuario us ON us.id=m.usuario_id
                                                              ORDER BY m.id DESC''')],
                     alertas=[dict(x) for x in p.execute('SELECT * FROM alerta_reentreno ORDER BY id DESC LIMIT 20')])
 
