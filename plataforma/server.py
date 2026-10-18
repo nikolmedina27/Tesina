@@ -25,13 +25,14 @@ from starlette.middleware.sessions import SessionMiddleware
 from dss.c2_modelo import dataset, PhiQRF
 from dss.c3_montecarlo import Cotizador, Proyecto, alpha_optimo, MTBF_DEFECTO, TAUS
 from dss.crp_engine import programar, WEEKMASK, N_PROC, MAQUINAS as MAQUINAS_CRP
-from dss.datos import TIPOS, cuadrilla, dias_externos, mtbf_estimado
+from dss.datos import TIPOS, cuadrilla, dias_externos, mtbf_estimado, ratio_vigente
 from dss.simulador import MAQ_NOMBRE
 from . import db_plataforma as dbp
 from dss.mantenimiento import indicadores as indicadores_mant
 from .avance import ETAPAS, curva_s, error_orden_etapas, resumen_piezas, semanas
 from .formato import LISTAS
 from .importador import importar, tipo_modelo
+from . import c4 as _c4
 
 warnings.filterwarnings('ignore')
 RAIZ = Path(__file__).resolve().parent.parent
@@ -85,14 +86,31 @@ class Motor:
             return cls._construir()
 
     @classmethod
+    def reentrenar(cls):
+        """C4: vuelve a entrenar con la última versión registrada (simulados + proyectos cerrados con tareo)."""
+        with cls._lock:
+            cls._cot = None
+            return cls._construir()
+
+    @classmethod
     def _construir(cls):
         if cls._cot is None:
             con = sqlite3.connect(HIST, check_same_thread=False)
             df = dataset(con, MUNDO_ENTRENAMIENTO)
+            # C4: si hubo reentrenamientos, se suman los proyectos reales cerrados hasta la última versión
+            pc = dbp.conectar()
+            try:
+                v = _c4.ultima_version(pc)
+                extra = _c4.filas_reales(pc, ratio_vigente(con), tipo_modelo, v['hasta']) if v else pd.DataFrame()
+            finally:
+                pc.close()
+            if len(extra):
+                df = pd.concat([df, extra[df.columns.intersection(extra.columns)]], ignore_index=True)
+            cls.n_reales = int(extra.pid.nunique()) if len(extra) else 0
             cls._cot = Cotizador(con, PhiQRF().fit(df))
             cen = dict(con.execute('SELECT nombre, id FROM centro_trabajo'))
             cls.mtbf_sim = mtbf_estimado(con, MUNDO_ENTRENAMIENTO, [cen[n] for n in MAQ_NOMBRE], '2027-01-01')
-            cls.n_entreno = df.pid.nunique()
+            cls.n_entreno = df.pid.nunique() - cls.n_reales
         return cls._cot
 
 
@@ -371,6 +389,8 @@ class NuevoProyecto(BaseModel):
     prob_cumplir: float
     programa: list
     hh_p50: list
+    hh_p10: list | None = None          # C4: el intervalo pronosticado se guarda para medir la cobertura al cerrar
+    hh_p90: list | None = None
 
 
 @app.post('/api/proyectos_activos')
@@ -382,7 +402,7 @@ def crear_proyecto(d: NuevoProyecto, u=Depends(requiere('cotizador')), p=Depends
                            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                         (d.codigo.strip().upper(), d.cliente, d.nombre, c.tipo, c.ton, c.pct_planchas, c.piezas_por_t, c.m2_pint_t, c.capas_pintura,
                          int(c.montaje), c.presupuesto, c.inicio, d.fecha_comprometida, d.alpha, d.prob_cumplir,
-                         json.dumps(dict(solicitud=c.model_dump(), programa=d.programa, hh_p50=d.hh_p50)), u['id']))
+                         json.dumps(dict(solicitud=c.model_dump(), programa=d.programa, hh_p50=d.hh_p50, hh_p10=d.hh_p10, hh_p90=d.hh_p90)), u['id']))
     except sqlite3.IntegrityError:
         raise HTTPException(409, 'Ya existe un proyecto con ese código')
     actividad(p, u, 'proyecto', f'Creó el proyecto {d.codigo} con entrega comprometida el {d.fecha_comprometida}', cur.lastrowid)
@@ -953,3 +973,7 @@ def _semana_actual(p, r):
 from . import tableros as _tab                                         # noqa: E402
 _tab.registrar(app, plat, hist, usuario_actual, lambda p: lista_activos(u=None, p=p), _semana_actual,
                lambda p: bandeja(u=None, p=p), _MANT['resumen_maquinas'])
+
+
+# ------------------------------------------------------------------ C4 · lazo de control cerrado del modelo de horas
+_c4.registrar(app, plat, usuario_actual, requiere, actividad, Motor, _proy, tipo_modelo)

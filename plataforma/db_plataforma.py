@@ -126,6 +126,14 @@ CREATE TABLE IF NOT EXISTS plan_proyecto (
 CREATE TABLE IF NOT EXISTS plan_linea (
     plan_id INTEGER NOT NULL REFERENCES plan_version(id), proyecto_id INTEGER, codigo TEXT, proceso INTEGER,
     inicio TEXT, fin TEXT, hh REAL, PRIMARY KEY (plan_id, codigo, proceso));
+-- C4 (lazo de control cerrado): versiones del modelo de horas y alertas de reentrenamiento (Md > 0.30 o PICP < 0.70)
+CREATE TABLE IF NOT EXISTS modelo_version (
+    id INTEGER PRIMARY KEY, creado_en TEXT DEFAULT CURRENT_TIMESTAMP, motivo TEXT, hasta TEXT NOT NULL,
+    n_reales INTEGER NOT NULL DEFAULT 0, error_inicial REAL, usuario_id INTEGER REFERENCES usuario(id));
+CREATE TABLE IF NOT EXISTS alerta_reentreno (
+    id INTEGER PRIMARY KEY, fecha TEXT NOT NULL, modelo_id INTEGER REFERENCES modelo_version(id), md REAL, picp REAL,
+    proyectos_nuevos INTEGER, motivo TEXT, atendida INTEGER NOT NULL DEFAULT 0, atendida_en TEXT,
+    modelo_nuevo INTEGER REFERENCES modelo_version(id));
 '''
 
 # columnas agregadas en v2 a tablas que ya existían (migración sin perder datos)

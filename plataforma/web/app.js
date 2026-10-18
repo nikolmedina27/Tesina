@@ -152,7 +152,7 @@ const GRUPOS = [
   { k: 'proyectos', t: 'Proyectos', ic: 'proyectos', subs: [['proyectos', 'Proyectos'], ['programacion', 'Programación'], ['gantt', 'Gantt'], ['tareas', 'Tareas'], ['bandeja', 'RFI y NC']] },
   { k: 'planta', t: 'Planta', ic: 'planta3d', subs: [['planta3d', 'Gemelo 3D'], ['planta', 'Registro diario']] },
   { k: 'mant', t: 'Mantenimiento', ic: 'llave', subs: [['mant', 'Máquinas'], ['mantgantt', 'Gantt de máquinas'], ['mantparadas', 'Paradas'], ['mantordenes', 'Órdenes y plan']] },
-  { k: 'datos', t: 'Datos', ic: 'hoja', subs: [['importar', 'Importar formato único'], ['usuarios', 'Usuarios']] },
+  { k: 'datos', t: 'Datos', ic: 'hoja', subs: [['importar', 'Importar formato único'], ['modelo', 'Modelo (C4)'], ['usuarios', 'Usuarios']] },
 ];
 const puede = roles => !roles || S.me.rol === 'gerencia' || roles.includes(S.me.rol);
 const puedeVer = k => puede(ROLES[k]);
@@ -792,7 +792,7 @@ function modalProyecto(r, s) {
     const fecha = f.get('fecha');
     const prob = r.curva.find(x => x.fecha === fecha)?.prob ?? r.prob;
     const j = await api('/api/proyectos_activos', { method: 'POST', body: { codigo: f.get('codigo'), cliente: f.get('cliente'), nombre: f.get('nombre'), cotizacion: s,
-      fecha_comprometida: fecha, alpha: r.alpha, prob_cumplir: prob, programa: r.programa, hh_p50: r.hh.map(h => h.p50) } });
+      fecha_comprometida: fecha, alpha: r.alpha, prob_cumplir: prob, programa: r.programa, hh_p50: r.hh.map(h => h.p50), hh_p10: r.hh.map(h => h.p10), hh_p90: r.hh.map(h => h.p90) } });
     S.cat = await api('/api/catalogos'); S.actT = 0; toast('Proyecto creado'); location.hash = '#/proyecto/a/' + j.id;
   }, 'Crear proyecto');
 }
@@ -1291,6 +1291,7 @@ async function ruta() {
     if (v === 'tareas') return await vTareas(qs);
     if (v === 'bandeja') return await vBandeja();
     if (v === 'importar' && puedeVer('importar')) return await vImportar();
+    if (v === 'modelo') return await vModelo();
     if (v === 'usuarios' && S.me.rol === 'gerencia') return await vUsuarios();
     return await vInicio();
   } catch (e) { if (e.message !== 'Sesión expirada') { const m = $('#main'); if (m) m.innerHTML = `<div class="tarjeta"><div class="cuerpo vacio">${ic('alerta', 30)}<p>${esc(e.message)}</p></div></div>`; } }
