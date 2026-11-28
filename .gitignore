@@ -4,6 +4,9 @@ __pycache__/
 .pytest_cache/
 # BD regenerable con: py scripts/build_db.py
 data/*.db
+data/*.db-journal
+# copias de seguridad locales de la BD (datos de la empresa)
+.backup/
 # temporales de Office
 ~$*
 

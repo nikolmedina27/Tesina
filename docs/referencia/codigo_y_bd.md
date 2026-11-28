@@ -27,4 +27,5 @@ Cargado hoy: `proyecto` (38, Tabla 3 del Word; `en_muestra = 1` para los 25), `p
 Vacías, para la implementación: `tareo`, `parada_maquina`, `calendario_planta`, `estudio_tiempos`, `servicio_externo_plazo`, `modelo_version`, `prediccion`, `simulacion`, `alerta_reentreno`.
 Simuladas (`py -m dss.simulador`): `sim_mundo`, `sim_feature`, `sim_proyecto_proceso`, `sim_parada`, `sim_verificacion`.
 Vistas: `v_otd`, `v_hh_por_tipo`, `v_disponibilidad`.
+Imputado (28/11/2026, `py scripts/integrar_historico.py`): ficha de los 13 fuera de la muestra (`proyecto_proceso` 494, `sim_feature` 38, `sim_historico_completo` 494). Qué se entrena y qué no: `docs/diseno/09_historico_y_entrenamiento.md`.
 

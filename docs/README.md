@@ -42,6 +42,7 @@ Generados con `python scripts/docx_a_md.py` (requiere el Word en `xtra/originale
 | [diseno/07_plataforma_web.md](diseno/07_plataforma_web.md) | Plataforma SteelPlan: enlace y accesos directos, arquitectura, módulos, roles, sus Excel → módulos, funciones tipo Linear, proyectos de GitHub, hoja de ruta |
 | [diseno/08_gemelo_planta.md](diseno/08_gemelo_planta.md) | Gemelo de la planta: flujo por lote, recursos y calendarios, azar común, calibración, tablas `gem_*`, API y 3D, cómo reemplazarlo por datos reales |
 | [diseno/06_datos_simulados.md](diseno/06_datos_simulados.md) | Banco de pruebas simulado anclado a proyectos históricos reales: motor, 4 mundos, verificación y limitaciones |
+| [diseno/09_historico_y_entrenamiento.md](diseno/09_historico_y_entrenamiento.md) | Histórico imputado de los 13, qué componente se entrena y con qué, datos de mantenimiento correctivo |
 
 ## Plan
 

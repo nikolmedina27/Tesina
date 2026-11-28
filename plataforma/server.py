@@ -253,7 +253,7 @@ def dashboard(u=Depends(usuario_actual), h=Depends(hist), p=Depends(plat)):
 @app.get('/api/proyectos')
 def proyectos(u=Depends(usuario_actual), h=Depends(hist)):
     q = '''SELECT p.id, p.n_registro, p.codigo_muestra, p.anio, p.cliente, p.nombre, t.nombre tipo, p.toneladas,
-                  p.fecha_inicio, p.fecha_fin_plan, p.fecha_fin_real, p.dias_retraso, p.en_muestra
+                  p.fecha_inicio, p.fecha_fin_plan, p.fecha_fin_real, p.dias_retraso, p.en_muestra, p.fuente_tonelaje
            FROM proyecto p LEFT JOIN tipo_estructura t ON t.id=p.tipo_estructura_id
            WHERE p.n_registro IS NOT NULL ORDER BY p.fecha_inicio DESC'''
     return [dict(r) for r in h.execute(q)]
@@ -267,9 +267,9 @@ def proyecto(pid: int, u=Depends(usuario_actual), h=Depends(hist)):
         raise HTTPException(404)
     p = dict(p)
     out = dict(proyecto=p, gantt_plan=[], gantt_sim=[], procesos=[])
-    if p['en_muestra']:
-        x = pd.read_sql('''SELECT pr.orden, pp.n_personas, pp.dias_plan, pp.hh_ratio_vigente hh FROM proyecto_proceso pp
-                           JOIN proceso pr ON pr.id=pp.proceso_id WHERE pp.proyecto_id=? ORDER BY pr.orden''', h, params=(pid,))
+    x = pd.read_sql('''SELECT pr.orden, pp.n_personas, pp.dias_plan, pp.hh_ratio_vigente hh FROM proyecto_proceso pp
+                       JOIN proceso pr ON pr.id=pp.proceso_id WHERE pp.proyecto_id=? ORDER BY pr.orden''', h, params=(pid,))
+    if len(x):          # los 25 de la muestra y los que tengan ficha imputada
         o = programar(x.hh.values[None], x.n_personas.values.astype(float), np.ones((300, 4)), x.dias_plan.values[[6, 11]][None])
         prog = list(zip(o['ini'][0].astype(int), o['fin_proc'][0].astype(int)))
         out['gantt_plan'] = programa_a_gantt(p['fecha_inicio'], prog, 'p', hh=x.hh.values)

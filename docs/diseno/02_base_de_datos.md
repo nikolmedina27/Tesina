@@ -37,6 +37,9 @@ erDiagram
 | `tipo_estructura` | 4 | Nave, Planta, Edificación, Mezzanine |
 
 ### Capa 1 · Histórico (cargado)
+
+> Desde el 28/11/2026 los 13 proyectos fuera de la muestra tienen ficha **imputada** (`scripts/integrar_historico.py`): `proyecto_proceso` pasa a 494 filas, `sim_feature` a 38 y se agrega `sim_historico_completo` (494). Las cifras de las tablas de abajo son las que deja `build_db.py`. Ver [09](09_historico_y_entrenamiento.md).
+
 | Tabla | Filas hoy | Contenido |
 |---|---|---|
 | `proyecto` | 38 | Tabla 3 del Word (fechas reales). `en_muestra = 1` para los 25 del Excel, con tipo y toneladas |

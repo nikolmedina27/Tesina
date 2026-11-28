@@ -4,6 +4,8 @@
 > ¿qué tiene realmente la BD histórica?, ¿cómo hacerla más realista sin contaminar lo real? y ¿cómo diseñar el estudio
 > retrospectivo «cómo lo hizo la empresa» frente a «qué habría pasado con el DSS» para que resista una revisión de revista?
 
+> **Actualización 28/11/2026:** los 13 proyectos fuera de la muestra se completaron con datos **imputados**. El diagnóstico de abajo describe la base **antes** de ese cambio. Ver [diseno/09](../diseno/09_historico_y_entrenamiento.md).
+
 ## 1. Qué hay hoy: diagnóstico
 
 ### 1.1 Lo real (resultados)

@@ -372,7 +372,7 @@ async function vProyectos(tab = 'curso') {
     const h = hist.filter(okq).filter(p => filtro === 'todos' || (filtro === 'cumple' && p.dias_retraso <= 0) || (filtro === 'retraso' && p.dias_retraso > 0) || (filtro === 'muestra' && p.en_muestra));
     $('#lhist').innerHTML = `<table class="tabla"><tr><th>N°</th><th>Año</th><th>Cliente</th><th>Proyecto</th><th>Tipo</th><th class="num">t</th><th>Inicio</th><th>Fin plan</th><th>Fin real</th><th>Estado</th></tr>
       ${h.map(p => `<tr class="clic" onclick="location.hash='#/proyecto/h/${p.id}'"><td>${p.n_registro}</td><td>${p.anio}</td><td>${esc(p.cliente)}</td><td>${esc(p.nombre)}</td>
-      <td class="nota">${esc((p.tipo || '—').split(' /')[0])}</td><td class="num">${p.toneladas ? fmtNum(p.toneladas) : '—'}</td><td>${fmtCorta(p.fecha_inicio)}</td><td>${fmtCorta(p.fecha_fin_plan)}</td><td>${fmtCorta(p.fecha_fin_real)}</td>
+      <td class="nota">${esc((p.tipo || '—').split(' /')[0])}</td><td class="num">${p.toneladas ? fmtNum(p.toneladas) : '—'}${p.fuente_tonelaje === 'Imputada' ? ' <span class="badge b-nar" title="Tipo, toneladas y procesos imputados: no son datos de la empresa">imputado</span>' : ''}</td><td>${fmtCorta(p.fecha_inicio)}</td><td>${fmtCorta(p.fecha_fin_plan)}</td><td>${fmtCorta(p.fecha_fin_real)}</td>
       <td>${p.dias_retraso > 0 ? `<span class="badge b-roj">Retraso ${p.dias_retraso} d</span>` : '<span class="badge b-ver">Cumplió</span>'}</td></tr>`).join('')}</table>`;
   };
   $('#q').oninput = pintar;
@@ -386,19 +386,21 @@ async function vProyectoHist(id) {
   const d = await api('/api/proyectos/' + id);
   const p = d.proyecto;
   $('.migas').innerHTML += `<span class="sep">/</span>${esc(p.nombre)}`;
+  const imp = p.fuente_tonelaje === 'Imputada';
   m.innerHTML = `
+  ${imp ? `<div class="aviso" style="margin-bottom:16px">${ic('alerta', 16)} Tipo, toneladas y procesos de este proyecto son IMPUTADOS (no son datos de la empresa). Las fechas y el retraso sí son reales. Está fuera de la muestra de tesis.</div>` : ''}
   <div class="kpis">${kpi('Cliente', `<span style="font-size:17px">${esc(p.cliente)}</span>`, `Proyecto N° ${p.n_registro} · ${p.anio}`, '', 'proyectos')}
-    ${kpi('Toneladas', p.toneladas ? fmtNum(p.toneladas) : '—', esc(p.tipo || 'fuera de la muestra'), 'mor', 'viga')}
+    ${kpi('Toneladas', p.toneladas ? fmtNum(p.toneladas) : '—', esc(p.tipo || 'fuera de la muestra') + (imp ? ' · imputado' : p.fuente_tonelaje === 'Estimada' ? ' · toneladas estimadas' : ''), 'mor', 'viga')}
     ${kpi('Plazo planificado', fmtCorta(p.fecha_fin_plan), `inicio ${fmtCorta(p.fecha_inicio)}`, '', 'reloj')}
     ${kpi('Entrega real', fmtCorta(p.fecha_fin_real), p.dias_retraso > 0 ? `${p.dias_retraso} días de retraso · penalidad ≈ ${p.dias_retraso} %` : 'a tiempo', p.dias_retraso > 0 ? 'roj' : 'ver', p.dias_retraso > 0 ? 'alerta' : 'check')}</div>
-  ${p.en_muestra ? `
-  <div class="tarjeta" style="margin-bottom:16px"><h3>Gantt de procesos <span><div class="vistas"><button data-g="plan" class="activo">Plan con el ratio vigente</button><button data-g="sim">Ejecución (SIMULADA)</button></div></span></h3>
+  ${d.procesos.length ? `
+  <div class="tarjeta" style="margin-bottom:16px"><h3>Gantt de procesos <span><div class="vistas"><button data-g="plan" class="activo">Plan con el ratio vigente</button>${d.gantt_sim.length ? '<button data-g="sim">Ejecución (SIMULADA)</button>' : ''}</div></span></h3>
     <div class="cuerpo"><div class="aviso oculto" id="avsim">${ic('alerta', 16)} La ejecución por proceso es SIMULADA (escenario M2) a partir de la duración real del proyecto; no hay registro real por proceso.</div>
     <div class="gantt-wrap" id="gh"></div>${leyendaCat()}</div></div>
-  <div class="tarjeta"><h3>Procesos (Excel de la muestra de 25 proyectos)</h3><div class="cuerpo"><table class="tabla"><tr><th>Proceso</th><th class="num">Personas</th><th class="num">Días plan</th><th class="num">HH ratio vigente</th></tr>
+  <div class="tarjeta"><h3>${imp ? 'Procesos (IMPUTADOS con las reglas de la muestra de 25)' : 'Procesos (Excel de la muestra de 25 proyectos)'}</h3><div class="cuerpo"><table class="tabla"><tr><th>Proceso</th><th class="num">Personas</th><th class="num">Días plan</th><th class="num">HH ratio vigente</th></tr>
     ${d.procesos.map(r => `<tr><td>${esc(r.proceso)}</td><td class="num">${r.personas}</td><td class="num">${r.dias_plan}</td><td class="num">${fmtNum(r.hh_ratio)}</td></tr>`).join('')}</table></div></div>`
-    : `<div class="tarjeta"><div class="cuerpo vacio">Este proyecto está fuera de la muestra de 25: no hay detalle por proceso.</div></div>`}`;
-  if (p.en_muestra) {
+    : `<div class="tarjeta"><div class="cuerpo vacio">Este proyecto no tiene detalle por proceso.</div></div>`}`;
+  if (d.procesos.length) {
     gantt($('#gh'), d.gantt_plan);
     $$('[data-g]').forEach(b => b.onclick = () => { $$('[data-g]').forEach(x => x.classList.toggle('activo', x === b)); $('#avsim').classList.toggle('oculto', b.dataset.g !== 'sim'); gantt($('#gh'), b.dataset.g === 'sim' ? d.gantt_sim : d.gantt_plan); });
   }
