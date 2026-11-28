@@ -1,0 +1,4 @@
+politica,mejora_OTD_pts,gana,pierde,p_mcnemar,dif_retraso_dias,ic95_lo,ic95_hi
+C1 colchón fijo (+7 d lab.),12.9,31,0,0.0,-2.22,-4.0,-0.75
+D1 SteelPlan α=0.80,7.9,19,0,0.0,-1.55,-2.65,-0.59
+D2 SteelPlan α*,17.9,43,0,0.0,-2.69,-4.62,-0.97

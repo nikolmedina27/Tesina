@@ -6,9 +6,9 @@ Todo lo que hay que llevar y pedir para completar los registros operativos por p
 
 | Entregable | Archivo | Para qué |
 |---|---|---|
-| Formato único de registro (Excel) | `entregables/Formato_Unico_Steelser_v1.xlsx` (se regenera con `py scripts/generar_formato_unico.py`) | 9 hojas con listas desplegables: PROYECTO, COTIZ_PROCESO, PIEZAS, TAREO, PROCESO_FECHAS, PARADAS, SERV_EXTERNOS, COMPRAS, EVENTOS. Sigue su control por pieza OPE-PRO-FR |
+| Formato único de registro (Excel) | `xtra/entregables/Formato_Unico_Steelser_v1.xlsx` (se regenera con `py scripts/generar_formato_unico.py`) | 9 hojas con listas desplegables: PROYECTO, COTIZ_PROCESO, PIEZAS, TAREO, PROCESO_FECHAS, PARADAS, SERV_EXTERNOS, COMPRAS, EVENTOS. Sigue su control por pieza OPE-PRO-FR |
 | Plataforma SteelPlan (demo en laptop) | acceso directo "SteelPlan" en el escritorio | Mostrar cómo se verá el registro y el cotizador; se usa en vivo con el proyecto DEMO |
-| Ejemplo del formato lleno | `entregables/Ejemplo_importacion_OT-DEMO-001.xlsx` | Mostrar en la reunión cómo se llena cada hoja, importarlo en vivo (vista **Importar**) y ver el avance por pieza y la curva S que resultan |
+| Ejemplo del formato lleno | `xtra/entregables/Ejemplo_importacion_OT-DEMO-001.xlsx` | Mostrar en la reunión cómo se llena cada hoja, importarlo en vivo (vista **Importar**) y ver el avance por pieza y la curva S que resultan |
 | Checklist de datos | este documento, sección 3 | Lo que se pide, a quién y en qué formato |
 | Guía de procedimientos de planta | [`docs/guia/procedimientos_planta.md`](../guia/procedimientos_planta.md) | Quién hace qué y cuándo: fallas, reparaciones, preventivos, aprobación del plan, rutinas diarias, semanales y mensuales; base de la capacitación |
 | Autorización de uso de información | anexo de la tesis | Debe cubrir tareos, planillas, contratos, cotizaciones perdidas y bitácora de mantenimiento |

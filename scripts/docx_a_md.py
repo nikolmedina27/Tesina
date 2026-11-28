@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DOCX = RAIZ / 'extras' / 'Tesis_TF1_Steelser.docx'
+DOCX = RAIZ / 'xtra' / 'originales_empresa' / 'Tesis_TF1_Steelser.docx'
 SALIDA = RAIZ / 'docs' / 'tesis'
 IMG = SALIDA / 'img'
 
@@ -105,7 +105,7 @@ def main():
             md += ['| ' + ' | '.join(f) + ' |' for f in filas[1:]]
             archivos[actual].append('\n'.join(md))
 
-    aviso = ('> Conversión automática de `extras/Tesis_TF1_Steelser.docx` generada por '
+    aviso = ('> Conversión automática de `xtra/originales_empresa/Tesis_TF1_Steelser.docx` generada por '
              '`scripts/docx_a_md.py`. No editar a mano: regenerar si cambia el Word.\n')
     for nombre, bloques in archivos.items():
         (SALIDA / nombre).write_text(aviso + '\n' + '\n\n'.join(bloques) + '\n', encoding='utf-8')

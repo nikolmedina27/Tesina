@@ -36,7 +36,7 @@ Para cada proyecto, en orden cronológico y **solo con lo que se sabía a su fec
 | A4 Original + re-pronóstico 40 % | 98.4 % | 0.02 | 1.09 | 1.11 | 1.11 | 66.6 | 25 |
 | A5 Sistema completo | 100 % | 0 | 0.03 | 0.03 | 1.41 | 83.9 (+26.0 %) | 7 |
 
-Los 6 proyectos atrasados de A0 se retrasaron 4, 4, 4, 5, 5 y 8 días. Resultados por mundo en `data/exp5_resumen.csv` y por proyecto en `data/exp5_retrospectivo.csv` (también en la tabla `sim_retro_resultado`).
+Los 6 proyectos atrasados de A0 se retrasaron 4, 4, 4, 5, 5 y 8 días. Resultados por mundo en `data/resultados/exp5_resumen.csv` y por proyecto en `data/resultados/exp5_retrospectivo.csv` (también en la tabla `sim_retro_resultado`).
 
 **Diferencia pareada frente a A0** (penalidad + palancas, % del presupuesto; IC 95 % por bootstrap sobre los 25 proyectos, rango entre mundos):
 
@@ -87,7 +87,7 @@ Los 6 proyectos atrasados de A0 se retrasaron 4, 4, 4, 5, 5 y 8 días. Resultado
 ```bash
 py -m dss.simulador
 py -m dss.simulador_planta
-py scripts/exp5_retrospectivo.py              # ≈ 8 min con 5 núcleos; escribe data/exp5_*.csv y sim_retro_resultado
+py scripts/exp5_retrospectivo.py              # ≈ 8 min con 5 núcleos; escribe data/resultados/exp5_*.csv y sim_retro_resultado
 py scripts/exp5_retrospectivo.py --costo 0.5  # sensibilidad (también --costo 2)
 py -m pytest tests -q
 ```

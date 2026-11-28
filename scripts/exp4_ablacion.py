@@ -128,11 +128,11 @@ def resumen(d, n_boot=300, semilla=0):
 
 if __name__ == '__main__':
     d = correr()
-    d.to_csv(RAIZ / 'data' / 'exp4_ablacion_raw.csv', index=False)
+    d.to_csv(RAIZ / 'data' / 'resultados' / 'exp4_ablacion_raw.csv', index=False)
     pd.set_option('display.width', 220)
     pd.set_option('display.max_columns', 20)
     r = resumen(d)
-    r.to_csv(RAIZ / 'data' / 'exp4_ablacion.csv', index=False)
+    r.to_csv(RAIZ / 'data' / 'resultados' / 'exp4_ablacion.csv', index=False)
     print(r.round(1).to_string(index=False))
     print('\nPor escenario (plazo extra % para OTD 80):')
     por = {}

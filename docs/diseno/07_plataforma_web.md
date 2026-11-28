@@ -172,7 +172,7 @@ API (`plataforma/gemelo.py`, solo lectura de `steelser.db`): `GET /api/gemelo/me
 
   Viene de su hoja `REPORTE_DE_HABILITADO`; son parámetros, a validar con la empresa.
 - **Curva S planificada**: reparte el peso de las piezas según la ventana de cada etapa en el programa P50 (habilitado = procesos 3–5, armado = 8, soldeo = 9, liberación = 10, granallado y pintura = 12, despacho = 13).
-- **Ejemplo lleno para la demo**: `entregables/Ejemplo_importacion_OT-DEMO-001.xlsx` (no versionado; se genera con `python scripts/generar_ejemplo_importacion.py`), con 81 partidas y 42 t, todo marcado DEMO.
+- **Ejemplo lleno para la demo**: `xtra/entregables/Ejemplo_importacion_OT-DEMO-001.xlsx` (no versionado; se genera con `python scripts/generar_ejemplo_importacion.py`), con 81 partidas y 42 t, todo marcado DEMO.
 
 ## 8. Ejecutar y probar
 

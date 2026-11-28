@@ -5,11 +5,17 @@
 2. Guarda la historia en `gem_*` y como mundo 6 en `sim_*` (el DSS aprende de ese tareo, no de su propio motor).
 3. Vuelve a correr toda la historia 2019-2026 con cada política (mismos números aleatorios) y compara.
 4. Repite con otras semillas del gemelo (réplicas: misma calibración, otro azar) para medir la robustez.
+5. Valida el gemelo con lo que NO se calibró: la forma de los retrasos de «como se hizo» en las réplicas frente a la
+   distribución real (bimodal: a tiempo o +4 a +18 días) y los factores de ritmo que tocan el límite.
+6. Ablación: E1/E2 son D1/D2 con φ empírico (sin QRF), para separar el aporte del QRF del aporte del Monte Carlo.
 
 Uso: py scripts/exp6_gemelo.py               (historia calibrada, ≈ 8 min con 6 núcleos)
      py scripts/exp6_gemelo.py --replicas N  (N realizaciones más del azar del gemelo; con la misma calibración e historia: mide solo ese azar)
      py scripts/exp6_gemelo.py --recalibrar  (vuelve a calibrar el gemelo; si no, usa los factores guardados)
-Salidas: data/exp6_gemelo.csv, data/exp6_resumen.csv, data/exp6_decisiones.csv, tablas gem_* y mundo 6.
+     py scripts/exp6_gemelo.py --workers N  (procesos en paralelo; 4 por defecto, cabe en 8 GB de RAM)
+     py scripts/exp6_gemelo.py --calibracion-simple  (calibración con una sola semilla, la de antes del 8/11/2026;
+                                                       por defecto: robusta, mediana de 5 semillas de calibración)
+Salidas: data/resultados/exp6_{gemelo,resumen,decisiones,alerta,validacion,versiones}.csv, tablas gem_* y mundo 6.
 """
 import json
 import sys
@@ -25,14 +31,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from dss.datos import conectar                                                # noqa: E402
 from dss.gemelo import exportar                                               # noqa: E402
 from dss.gemelo.calendario import fecha                                       # noqa: E402
-from dss.gemelo.calibrar import calibrar                                      # noqa: E402
+from dss.gemelo.calibrar import calibrar, calibrar_robusto, SEMILLAS_CALIB, HOLGURA_ROBUSTA  # noqa: E402
 from dss.gemelo.calibrar_dss import calibrar_crp, vector                      # noqa: E402
 from dss.gemelo.generador import generar, SEMILLA                             # noqa: E402
 from dss.gemelo.motor import Gemelo                                           # noqa: E402
 from dss.gemelo.politicas import Planificador, politicas                      # noqa: E402
+from dss.c2_modelo import PhiEmpirico                                        # noqa: E402
 
 warnings.filterwarnings('ignore')
-DATA = Path(__file__).resolve().parent.parent / 'data'
+DATA = Path(__file__).resolve().parent.parent / 'data' / 'resultados'
 CO_PCT_DIA = 100 * 0.005 * 0.16          # costo comercial por día de plazo extra (supuesto de alpha_optimo)
 DETALLE = ('A0', 'B1', 'D3', 'D4')       # políticas cuyo detalle hora a hora se guarda para la vista 3D
 
@@ -45,9 +52,12 @@ def correr(args):
     P, par = generar(con, semilla)
     muestra = [p.pid for p in P if p.en_muestra]
     plan = Planificador(con, fin_base)
-    pol = politicas(plan, muestra, P)[i_pol]
+    nombres = [x.nombre for x in politicas(None, muestra, P, plan_sin_qrf=object())]
+    sin_qrf = Planificador(con, fin_base, predictor=PhiEmpirico) if nombres[i_pol].startswith('E') else None  # solo E1/E2
+    pol = politicas(plan, muestra, P, sin_qrf if sin_qrf is not None else object())[i_pol]
     t0 = time.time()
-    sim = Gemelo(P, par, pol, factores)
+    detalle = semilla == SEMILLA and pol.nombre[:2] in DETALLE        # solo estas guardan el registro hora a hora (vista 3D)
+    sim = Gemelo(P, par, pol, factores, registrar=detalle)
     res = sim.correr()
     costo = {}
     n_int = {}
@@ -69,7 +79,7 @@ def correr(args):
                 palancas=' + '.join(d[5]), **(d[6] if len(d) > 6 else {})) for d in getattr(pol, 'decisiones', [])]
     con.close()
     sim.politica = None                          # tiene la conexión a la BD: no se puede enviar entre procesos
-    return filas, pal, dec, (sim, res) if (semilla == SEMILLA and pol.nombre[:2] in DETALLE) else None, time.time() - t0
+    return filas, pal, dec, (sim, res) if detalle else None, time.time() - t0
 
 
 def resumen(df):
@@ -120,6 +130,43 @@ def alerta_temprana(df, dec):
     return pd.DataFrame(filas)
 
 
+def tramos(dias):
+    """Reparto de retrasos en los tramos que distinguen la historia real: a tiempo, 1-3 días, 4 o más."""
+    d = np.asarray(dias, float)
+    return dict(a_tiempo=round(100 * float((d <= 0).mean()), 1), de_1_a_3=round(100 * float(((d > 0) & (d < 4)).mean()), 1),
+                cuatro_o_mas=round(100 * float((d >= 4).mean()), 1), retraso_medio=round(float(np.maximum(d, 0).mean()), 2))
+
+
+def validacion(df, factores, con, lim=(0.15, 10.0)):
+    """El gemelo se calibra para reproducir cada proyecto con la semilla base: eso no lo valida. Se valida con lo que no se
+    ajustó: (1) con otro azar (réplicas), ¿«como se hizo» conserva la forma real de los retrasos? (2) ¿cuántos factores de
+    ritmo quedaron en el límite (calibración forzada)?"""
+    real = pd.read_sql('SELECT id pid, dias_retraso FROM proyecto WHERE n_registro IS NOT NULL', con)
+    con.close()
+    a0 = df[df.politica.str.startswith('A0')]
+    filas = [dict(fuente='Real (38 proyectos)', n=len(real), **tramos(real.dias_retraso))]
+    base = a0[a0.semilla == SEMILLA]
+    filas.append(dict(fuente=f'Gemelo A0, semilla base ({SEMILLA})', n=len(base), **tramos(base.tarde)))
+    rep = a0[a0.semilla != SEMILLA]
+    if len(rep):
+        filas.append(dict(fuente=f'Gemelo A0, {rep.semilla.nunique()} réplicas (otro azar)', n=len(rep), **tramos(rep.tarde)))
+    f = np.array(list(factores.values()), float)
+    en_limite = int(((f <= lim[0] * 1.001) | (f >= lim[1] * 0.999)).sum())
+    filas.append(dict(fuente=f'Factores de ritmo en el límite ({lim[0]} o {lim[1]}); columna n = cuántos',
+                      n=en_limite, a_tiempo=np.nan, de_1_a_3=np.nan, cuatro_o_mas=np.nan, retraso_medio=np.nan))
+    return pd.DataFrame(filas)
+
+
+def versiones():
+    """Entorno con que se corrió (los resultados cambiaron entre pandas 2 y 3)."""
+    import platform
+    import importlib.metadata as md
+    paq = ['pandas', 'numpy', 'scipy', 'scikit-learn', 'quantile-forest']
+    return pd.DataFrame([dict(paquete='python', version=platform.python_version()),
+                         dict(paquete='sistema', version=platform.platform())]
+                        + [dict(paquete=x, version=md.version(x)) for x in paq])
+
+
 def bootstrap(m, pol, col='total_ajustado', B=2000, semilla=0):
     a = m[m.politica == pol].set_index(['semilla', 'pid'])[col]
     b = m[m.politica.str.startswith('A0')].set_index(['semilla', 'pid'])[col].reindex(a.index)
@@ -129,23 +176,33 @@ def bootstrap(m, pol, col='total_ajustado', B=2000, semilla=0):
     return d.mean(), np.quantile(medias, .025), np.quantile(medias, .975)
 
 
-def main(replicas=4, recalibrar=False):
+def main(replicas=4, recalibrar=False, modo='robusta', workers=4):
     t0 = time.time()
     con = conectar()
     P, par = generar(con, SEMILLA)
     guardados = None
     if not recalibrar and con.execute("SELECT 1 FROM sqlite_master WHERE name='gem_meta'").fetchone():
         r = con.execute("SELECT valor FROM gem_meta WHERE clave='factores'").fetchone()
-        guardados = {int(k): v for k, v in json.loads(r[0]).items()} if r else None
+        m_ = con.execute("SELECT valor FROM gem_meta WHERE clave='calibracion'").fetchone()
+        modo_guardado = json.loads(m_[0]).get('modo') if m_ else 'simple'
+        if r and modo_guardado == modo:
+            guardados = {int(k): v for k, v in json.loads(r[0]).items()}
     if guardados and set(guardados) == {p.pid for p in P}:
         factores = guardados
-        print('Factores de calibración guardados')
+        print(f'Factores de calibración guardados ({modo})')
+    elif modo == 'robusta':
+        factores, mae, _, _ = calibrar_robusto(P, verbose=True)
+        print(f'Calibración robusta (mediana de {len(SEMILLAS_CALIB)} semillas {SEMILLAS_CALIB}, holgura 0-{HOLGURA_ROBUSTA} d): '
+              f'error medio {mae:.2f} días laborables ({time.time() - t0:.0f} s)')
     else:
         factores, mae, _, _ = calibrar(P, par)
-        print(f'Calibración: error medio {mae:.2f} días laborables ({time.time() - t0:.0f} s)')
+        print(f'Calibración simple (semilla {SEMILLA}): error medio {mae:.2f} días laborables ({time.time() - t0:.0f} s)')
     sim0 = Gemelo(P, par, None, factores)
     res0 = sim0.correr()
     exportar.guardar_base(con, P, par, factores, SEMILLA)
+    con.execute('INSERT INTO gem_meta VALUES (?,?)', ('calibracion', json.dumps(
+        dict(modo=modo, semillas=list(SEMILLAS_CALIB) if modo == 'robusta' else [SEMILLA],
+             holgura_max=HOLGURA_ROBUSTA if modo == 'robusta' else 6))))
     exportar.guardar_mundo(con, sim0, res0)
     exportar.guardar_esperas(con, sim0, res0)
     v, antes, despues = calibrar_crp(sim0, res0, [p.pid for p in P if not p.en_muestra])
@@ -155,10 +212,11 @@ def main(replicas=4, recalibrar=False):
     con.commit()
     fin_base = {pid: fecha(t) for pid, t in res0.fin.items()}
     semillas = [SEMILLA] + [SEMILLA + 101 * k for k in range(1, replicas + 1)]
-    tareas = [(s, i, factores, fin_base) for s in semillas for i in range(8)]
+    n_pol = len(politicas(None, [], P, plan_sin_qrf=object()))
+    tareas = [(s, i, factores, fin_base) for s in semillas for i in range(n_pol)]
     filas, pal, dec, detalles = [], [], [], []
     con.close()                                  # los procesos solo leen la BD mientras corren; se escribe al final
-    with ProcessPoolExecutor(max_workers=6) as ex:
+    with ProcessPoolExecutor(max_workers=workers) as ex:      # 4 procesos caben en 8 GB de RAM
         for f, p_, d, det, seg in ex.map(correr, tareas):
             filas += f
             pal += p_
@@ -187,6 +245,11 @@ def main(replicas=4, recalibrar=False):
     print('\nAlerta temprana (D0, sin actuar):')
     print(al.to_string(index=False))
     con.close()
+    va = validacion(df, factores, conectar())
+    va.to_csv(DATA / 'exp6_validacion.csv', index=False)
+    print('\nValidación del gemelo (lo que no se calibró):')
+    print(va.to_string(index=False))
+    versiones().to_csv(DATA / 'exp6_versiones.csv', index=False)
     print(f'Listo en {time.time() - t0:.0f} s')
     return df, t, m
 
@@ -194,7 +257,8 @@ def main(replicas=4, recalibrar=False):
 if __name__ == '__main__':
     a = sys.argv[1:]
     rep = int(a[a.index('--replicas') + 1]) if '--replicas' in a else 0
-    df, t, m = main(rep, '--recalibrar' in a)
+    w = int(a[a.index('--workers') + 1]) if '--workers' in a else 4
+    df, t, m = main(rep, '--recalibrar' in a, 'simple' if '--calibracion-simple' in a else 'robusta', w)
     pd.set_option('display.width', 250)
     print(t.to_string())
     print('\nDiferencia frente a A0 en penalidad + palancas + costo comercial del plazo (% del presupuesto), IC 95 %:')

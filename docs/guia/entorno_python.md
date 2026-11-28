@@ -22,24 +22,24 @@ python -m pip install -r requirements.txt
 
 ## Qué datos hay al clonar y qué no
 
-El repositorio solo trae código, Markdown y los resultados de los experimentos (`data/*.csv`). **No** trae:
+El repositorio solo trae código, Markdown y los resultados de los experimentos (`data/resultados/*.csv`). **No** trae:
 
 | Falta | Por qué | Cómo se obtiene |
 |---|---|---|
-| `extras/` (Word de la tesis, 3 Excel, PDF de cotización) | Confidencial (declaración jurada con Steelser) | Pedirlos a las autoras; se colocan en `extras/` y git los ignora |
-| `data/steelser.db` | Se regenera | `python scripts/build_db.py` (necesita `extras/`). Si no tienes `extras/`, ver `scripts/reconstruir_muestra.py` y [diseno/06](../diseno/06_datos_simulados.md) |
-| `papers/` (27 PDFs) | Tamaño y derechos de autor | Carpeta local; el mapeo está en `docs/analisis/papers_mapeo.csv` |
-| `entregables/*.xlsx` | Se generan | `python scripts/generar_formato_unico.py` y `python scripts/generar_ejemplo_importacion.py` |
+| `xtra/originales_empresa/` (Word de la tesis, 3 Excel, PDF de cotización) | Confidencial (declaración jurada con Steelser) | Pedirlos a las autoras; se colocan en `xtra/originales_empresa/` y git los ignora |
+| `data/steelser.db` | Se regenera | `python scripts/build_db.py` (necesita `xtra/originales_empresa/`). Si no tienes `xtra/originales_empresa/`, ver `scripts/reconstruir_muestra.py` y [diseno/06](../diseno/06_datos_simulados.md) |
+| `Articulos Tesis/` (fuera del repo) (27 PDFs) | Tamaño y derechos de autor | Carpeta local; el mapeo está en `docs/analisis/papers_mapeo.csv` |
+| `xtra/entregables/*.xlsx` | Se generan | `python scripts/generar_formato_unico.py` y `python scripts/generar_ejemplo_importacion.py` |
 | `data/plataforma.db`, `data/credenciales_demo.txt`, `data/secret.key` | Datos locales de la plataforma | Se crean solos al iniciar la plataforma |
 
 Los Word, Excel y PDF de trabajo no van en el repo: viven fuera de él (`~/Documents/shirley docs/` en la PC de Paolo). `.gitignore` los bloquea.
 
 ## Comandos
 
-Reconstruir todo desde cero (requiere `extras/`):
+Reconstruir todo desde cero (requiere `xtra/originales_empresa/`):
 
 ```bash
-python scripts/build_db.py             # 1. BD desde extras/ (borra las tablas sim_*)
+python scripts/build_db.py             # 1. BD desde xtra/originales_empresa/ (borra las tablas sim_*)
 python -m dss.simulador                # 2. datos simulados (~30 s)
 python -m dss.simulador_planta         # 3. layout de la planta
 python scripts/exp6_gemelo.py          # 4. gemelo de eventos discretos y 8 políticas (~6 min); crea las tablas gem_* de la vista 3D
@@ -53,7 +53,7 @@ python -m uvicorn plataforma.server:app --port 8600   # plataforma SteelPlan -> 
 python -m streamlit run app/streamlit_app.py          # cotizador Streamlit (prototipo)
 ```
 
-Experimentos (cada uno tarda varios minutos; resultados en `data/*.csv`):
+Experimentos (cada uno tarda varios minutos; resultados en `data/resultados/*.csv`):
 
 ```bash
 python scripts/exp1_prediccion.py      # predicción de HH, leave-one-project-out (~10 min)
@@ -77,7 +77,7 @@ Abrir la BD con interfaz gráfica: [DB Browser for SQLite](https://sqlitebrowser
 
 ## Si se actualiza el Word de la tesis
 
-1. Reemplazar `extras/Tesis_TF1_Steelser.docx` (mismo nombre).
+1. Reemplazar `xtra/originales_empresa/Tesis_TF1_Steelser.docx` (mismo nombre).
 2. `python scripts/docx_a_md.py` regenera `docs/tesis/`.
 3. `python scripts/build_db.py` y `python -m dss.simulador` vuelven a leer la Tabla 3.
 
@@ -88,13 +88,13 @@ Las correcciones de la tesis se hacen en el Word, no en `docs/tesis/`.
 - El repo es `https://github.com/nikolmedina27/Tesina` (público). Los colaboradores con permiso de escritura suben directo a `main`, que no tiene protección.
 - Antes de empezar y antes de subir: `git pull --rebase`.
 - Un commit por bloque de trabajo, con mensaje en español.
-- **Nunca subir `extras/`, bases de datos, Word, Excel ni PDF** (están en `.gitignore`). Los datos de Steelser son confidenciales.
+- **Nunca subir `xtra/originales_empresa/`, bases de datos, Word, Excel ni PDF** (están en `.gitignore`). Los datos de Steelser son confidenciales.
 - Si un cambio es grande o riesgoso, trabajar en una rama y abrir un pull request.
 
 ## Convenciones
 
 - Idioma de trabajo: español (documentación, comentarios, nombres de tablas y columnas).
-- Los originales de la empresa viven en `extras/` y no se editan; todo lo derivado se regenera con scripts.
+- Los originales de la empresa viven en `xtra/originales_empresa/` y no se editan; todo lo derivado se regenera con scripts.
 - Documentación en Markdown dentro de `docs/`; diagramas en Mermaid (se ven en GitHub y en VS Code con *Markdown Preview Mermaid Support*).
 - El esquema de la BD se cambia en `sql/schema.sql`, nunca directamente en el `.db`. Las tablas `sim_*` las define `dss/simulador.py`.
 - Toda simulación fija y guarda la semilla.

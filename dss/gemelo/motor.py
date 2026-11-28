@@ -96,7 +96,10 @@ class Resultado:
 
 
 class Gemelo:
-    def __init__(self, proyectos, paradas, politica=None, eficiencia=1.0, revisar_cada=DIAS_REVISION):
+    def __init__(self, proyectos, paradas, politica=None, eficiencia=1.0, revisar_cada=DIAS_REVISION, registrar=True):
+        """`registrar=False` no guarda el registro detallado (estados de lote, operaciones, movimientos de grúa): la calibración
+        solo necesita las fechas de fin y así usa mucha menos memoria. No cambia la simulación."""
+        self.registrar = registrar
         self.P = {p.pid: p for p in proyectos}
         self.politica = politica or Politica()
         self.efic = eficiencia            # ritmo: número global o dict pid -> factor calibrado; escala DURACIONES, no HH
@@ -148,7 +151,8 @@ class Gemelo:
     def _set(self, cid, etapa, ubic):
         """Cambia el estado de un lote y lo anota con su hora (la vista 3D reconstruye la planta en cualquier instante)."""
         self.estado_c[cid] = dict(etapa=etapa, ubic=ubic)
-        self.log_estado.append((cid, self.ahora, etapa, ubic))
+        if self.registrar:
+            self.log_estado.append((cid, self.ahora, etapa, ubic))
 
     # ------------------------------------------------------------------ eventos
     def evento(self, t, tipo, *datos):
@@ -286,7 +290,8 @@ class Gemelo:
         self.evento(fin, 'fin_op', op)
 
     def _fin_op(self, op):
-        self.ops.append(op)
+        if self.registrar:
+            self.ops.append(op)
         c = self.conj[op.cid]
         t = op.tipo
         if op.recurso.startswith('maq'):
@@ -301,7 +306,8 @@ class Gemelo:
         if op.recurso.startswith('grua'):
             g = int(op.recurso[4])
             self.grua_libre[g] = True
-            self.movs.append((op.pid, op.cid, g, op.tipo, op.t_ini, op.t_fin))
+            if self.registrar:
+                self.movs.append((op.pid, op.cid, g, op.tipo, op.t_ini, op.t_fin))
             self._llegada(c, op.tipo)
             self._despachar(op.recurso)
             return
@@ -551,8 +557,9 @@ class Gemelo:
         """Fracción hecha (13,) de cada proceso del proyecto, como la entendería el planificador."""
         p = self.P[pid]
         a = np.zeros(13)
-        ini, fin = self.ing.get(pid, (self.ahora, self.ahora))
-        a[0] = 1.0 if self.ahora >= fin else max(0.0, (self.ahora - ini) / max(fin - ini, 1e-9))
+        if pid in self.ing:                 # antes de que arranque la ingeniería (p. ej., al cotizar en `_inicio`) no hay avance
+            ini, fin = self.ing[pid]
+            a[0] = 1.0 if self.ahora >= fin else max(0.0, (self.ahora - ini) / max(fin - ini, 1e-9))
         tot_kg = sum(c.kg for c in p.conjuntos)
         llegado = sum(kg for q, k, t0, t1, kg in self.material if q == pid and t1 <= self.ahora)
         a[1] = min(1.0, llegado / max(tot_kg, 1.0))

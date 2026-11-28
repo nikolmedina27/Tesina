@@ -1,9 +1,0 @@
-politica,OTD,retraso_dias,penalidad,costo_palancas,total,total_ajustado,plazo,intervenciones,OTD_sd_replicas,total_aj_sd_replicas
-A0 como se hizo,72.0,1.56,1.56,0.0,1.56,1.56,66.6,0.0,,
-B1 regla del jefe de taller,80.0,1.04,1.04,3.79,4.83,4.83,66.6,1.04,,
-C1 colchón fijo (+7 d lab.),100.0,0.0,0.0,0.0,0.0,0.66,74.84,0.0,,
-D0 monitoreo (alerta temprana),72.0,1.56,1.56,0.0,1.56,1.56,66.6,0.0,,
-D1 DSS fecha α=0.80,60.0,3.4,3.4,0.0,3.4,3.13,63.2,0.0,,
-D2 DSS fecha α*,68.0,1.76,1.76,0.0,1.76,1.95,68.92,0.0,,
-D3 DSS gestión (fecha original),72.0,1.52,1.52,0.26,1.78,1.78,66.6,0.28,,
-D4 sistema completo (α* + gestión),68.0,1.76,1.76,0.19,1.95,2.13,68.92,0.2,,

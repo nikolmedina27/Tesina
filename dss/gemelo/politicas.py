@@ -8,6 +8,10 @@
   D3 DSS gestión             fecha del cotizador; cada 12 días el DSS re-pronostica con el avance y aplica la palanca
                              que más baja penalidad esperada + costo (búsqueda con semillas comunes)
   D4 Sistema completo        fecha α* + gestión del DSS
+  E1 Monte Carlo sin QRF     como D1 (α = 0.80), pero φ sale de la distribución empírica de los proyectos terminados,
+                             sin variables del proyecto. D1 − E1 aísla lo que aporta el QRF; E1 − A0, lo que aporta
+                             el Monte Carlo con capacidad finita
+  E2 Monte Carlo sin QRF α*  como D2, con φ empírico
 
 El DSS (QRF + Monte Carlo sobre el CRP diario) solo ve lo que vería en la realidad: el tareo de los proyectos ya
 terminados (para entrenar), las paradas registradas y el avance del proyecto. No ve la «verdad» del gemelo.
@@ -18,7 +22,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from ..c2_modelo import dataset, PhiQRF
+from ..c2_modelo import dataset, PhiQRF, PhiEmpirico
 from ..c3_montecarlo import Cotizador, Proyecto, alpha_optimo
 from ..datos import mtbf_estimado
 from ..simulador import MAQ_NOMBRE
@@ -37,9 +41,10 @@ def _a_date(x):
 class Planificador:
     """El DSS tal como lo usaría la empresa: entrenado con lo ya terminado a la fecha de cada decisión."""
 
-    def __init__(self, con, fin_real, R=300):
+    def __init__(self, con, fin_real, R=300, predictor=PhiQRF):
         self.con = con
         self.R = R
+        self.clase_predictor = predictor
         df = dataset(con, MUNDO)
         df['fin'] = df.pid.map(lambda pid: str(fin_real.get(pid, '2100-01-01')))
         self.df = df
@@ -60,7 +65,7 @@ class Planificador:
         tr = self.df[self.df.fin < str(hoy)]
         clave = tuple(sorted(tr.pid.unique()))
         if clave not in self._cache:
-            self._cache[clave] = PhiQRF().fit(tr)
+            self._cache[clave] = self.clase_predictor().fit(tr)
         return self._cache[clave]
 
     def proyecto(self, p, inicio):
@@ -254,10 +259,13 @@ def colchon_calibrado(proyectos):
     return int(np.ceil(np.quantile(atr, 0.8))) if atr else 3
 
 
-def politicas(plan, muestra, proyectos=None):
+def politicas(plan, muestra, proyectos=None, plan_sin_qrf=None):
+    """Lista de políticas. `plan_sin_qrf`: Planificador con `predictor=PhiEmpirico` para la ablación E1/E2."""
     a_star = alpha_optimo()
     extra = [ColchonFijo(colchon_calibrado(proyectos))] if proyectos else []
+    abl = ([FechaDSS(plan_sin_qrf, muestra, 0.80, 'E1 MC sin QRF α=0.80'),
+            FechaDSS(plan_sin_qrf, muestra, a_star, 'E2 MC sin QRF α*')] if plan_sin_qrf is not None else [])
     return [ComoSeHizo(), ReglaJefe(muestra), *extra, Observador(plan, muestra),
             FechaDSS(plan, muestra, 0.80, 'D1 DSS fecha α=0.80'), FechaDSS(plan, muestra, a_star, 'D2 DSS fecha α*'),
             GestionDSS(plan, muestra, 'D3 DSS gestión (fecha original)'),
-            GestionDSS(plan, muestra, 'D4 sistema completo (α* + gestión)', alpha=a_star)]
+            GestionDSS(plan, muestra, 'D4 sistema completo (α* + gestión)', alpha=a_star), *abl]

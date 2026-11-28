@@ -1,6 +1,6 @@
 # 01 · Inventario de datos disponibles
 
-Qué hay en cada archivo de `extras/`, qué sirve para el modelo y dónde quedó en la BD (`data/steelser.db`).
+Qué hay en cada archivo de `xtra/originales_empresa/`, qué sirve para el modelo y dónde quedó en la BD (`data/steelser.db`).
 
 ## Resumen
 

@@ -1,36 +1,28 @@
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
 # BD regenerable con: py scripts/build_db.py
 data/*.db
 # temporales de Office
 ~$*
 
-# PDFs de la literatura: no versionar (tamano y derechos de autor)
-papers/*.pdf
-
 # Plataforma: credenciales y clave de sesion locales (nunca versionar)
 data/credenciales_demo.txt
 data/secret.key
 
-# Documentos Word/Excel/PDF: viven fuera del repo (~/Documents/shirley docs)
+# xtra/: Word, Excel, PDF, originales de la empresa, cotizaciones, capturas y
+# articulos. Todo local y confidencial/con derechos de autor: solo se versiona su LEEME.
+xtra/*
+!xtra/LEEME.md
+
+# por si vuelven a aparecer fuera de xtra/
 *.docx
 *.xlsx
 *.xls
 *.pdf
 *.pptx
-WORD final/
-entregables/
-extras/
-papers/
-entregables/SteelPlan_v2.1.zip
 
 # archivos de sistema de Windows
 desktop.ini
 Thumbs.db
-
-# cotizaciones reales de la empresa (confidencial, solo local)
-nueva cotización/
-
-# capturas para presentaciones (pueden tener datos reales): solo local
-capturas_ppt/

@@ -1,0 +1,13 @@
+codigo,tipo,ton,inicio,fecha_manual,plazo_manual,p_manual,penalidad_esp_manual,fecha_steelplan,plazo_steelplan,p_steelplan,penalidad_esp_steelplan,fecha_p50
+N01,Mezzanine / plataformas / oficinas,57.6,2026-10-03,2026-12-05,64,0.595,2.76,2026-12-15,74,0.927,0.32,2026-12-04
+N02,Nave industrial / packing / cobertura,124.4,2026-10-27,2027-01-07,73,0.732,1.93,2027-01-16,82,0.936,0.45,2027-01-01
+N03,Nave industrial / packing / cobertura,185.9,2026-11-27,2027-02-19,85,0.616,3.83,2027-03-06,100,0.93,0.53,2027-02-16
+N04,Edificación / infraestructura,66.2,2026-12-19,2027-02-15,59,0.689,1.44,2027-02-22,66,0.943,0.2,2027-02-11
+N05,Nave industrial / packing / cobertura,82.7,2027-01-13,2027-03-13,60,0.555,3.26,2027-03-25,72,0.934,0.24,2027-03-12
+N06,Planta industrial / minería,110.5,2027-02-09,2027-04-21,72,0.66,2.86,2027-05-04,85,0.935,0.34,2027-04-17
+N07,Nave industrial / packing / cobertura,96.7,2027-03-08,2027-05-14,68,0.705,1.64,2027-05-21,75,0.926,0.28,2027-05-11
+N08,Nave industrial / packing / cobertura,148.6,2027-04-01,2027-06-30,91,0.576,3.9,2027-07-15,106,0.927,0.44,2027-06-28
+N09,Planta industrial / minería,33.9,2027-05-03,2027-06-23,52,0.607,2.48,2027-07-03,62,0.947,0.23,2027-06-22
+N10,Planta industrial / minería,110.3,2027-05-26,2027-08-20,87,0.542,5.24,2027-09-09,107,0.938,0.34,2027-08-19
+N11,Planta industrial / minería,112.3,2027-06-21,2027-08-31,72,0.683,2.29,2027-09-10,82,0.931,0.35,2027-08-26
+N12,Nave industrial / packing / cobertura,227.2,2027-07-16,2027-10-15,92,0.654,3.85,2027-11-02,110,0.929,0.46,2027-10-09

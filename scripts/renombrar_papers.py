@@ -1,4 +1,4 @@
-"""Renombra los PDFs de papers/ a su título y guarda el mapeo en docs/analisis/papers_mapeo.csv.
+"""Renombra los PDFs de xtra/articulos/ a su título y guarda el mapeo en docs/analisis/papers_mapeo.csv.
 
 Uso: py scripts/renombrar_papers.py        (idempotente: si el archivo ya tiene el título, lo omite)
 Los títulos se tomaron de la primera página de cada PDF.
@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-CARPETA = RAIZ / 'papers'
+CARPETA = RAIZ / 'xtra' / 'articulos'
 MAX_NOMBRE = 150          # el límite de Windows es 260 caracteres para la ruta completa
 
 # archivo original -> (título completo, autores principales, año, revista)

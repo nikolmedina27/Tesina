@@ -7,7 +7,7 @@ palancas y plazo cotizado. Se corre en paralelo por mundo simulado.
 Uso: py scripts/exp5_retrospectivo.py                 (todos los mundos, ~4 min con 5 núcleos)
      py scripts/exp5_retrospectivo.py 2 5             (solo los mundos 2 y 5)
      py scripts/exp5_retrospectivo.py --costo 2       (sensibilidad: costos de las palancas × 2)
-Salidas: data/exp5_retrospectivo[_costoX].csv, data/exp5_resumen[_costoX].csv y la tabla sim_retro_resultado.
+Salidas: data/resultados/exp5_retrospectivo[_costoX].csv, data/resultados/exp5_resumen[_costoX].csv y la tabla sim_retro_resultado.
 """
 import sys
 import warnings
@@ -22,7 +22,7 @@ from dss.datos import conectar                                            # noqa
 from dss.retrospectivo import Retro, evaluar_proyecto, POLITICAS         # noqa: E402
 
 warnings.filterwarnings('ignore')
-DATA = Path(__file__).resolve().parent.parent / 'data'
+DATA = Path(__file__).resolve().parent.parent / 'data' / 'resultados'
 
 
 def correr_mundo(args):

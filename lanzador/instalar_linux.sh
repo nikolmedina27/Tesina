@@ -5,7 +5,7 @@ set -eu
 PROYECTO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 DESTINO="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 mkdir -p "$DESTINO"
-chmod +x "$PROYECTO/scripts/steelplan-launch.sh"
+chmod +x "$PROYECTO/lanzador/steelplan-launch.sh"
 sed "s#RUTA_PROYECTO#$PROYECTO#g" "$PROYECTO/lanzador/SteelPlan.desktop" > "$DESTINO/SteelPlan.desktop"
 chmod +x "$DESTINO/SteelPlan.desktop"
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DESTINO" || true

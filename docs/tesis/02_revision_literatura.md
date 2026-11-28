@@ -1,4 +1,4 @@
-> Conversión automática de `extras/Tesis_TF1_Steelser.docx` generada por `scripts/docx_a_md.py`. No editar a mano: regenerar si cambia el Word.
+> Conversión automática de `xtra/originales_empresa/Tesis_TF1_Steelser.docx` generada por `scripts/docx_a_md.py`. No editar a mano: regenerar si cambia el Word.
 
 # Capítulo II. REVISIÓN LITERATURA
 

@@ -1,4 +1,4 @@
-# 05 · Análisis de los 27 papers de `papers/`
+# 05 · Análisis de los 27 papers de `Articulos Tesis/` (fuera del repo)
 
 Qué herramientas usan, cuáles se parecen a las nuestras y qué dejan abierto. Los PDFs se renombraron a su título (mapeo en [papers_mapeo.csv](papers_mapeo.csv), script `scripts/renombrar_papers.py`).
 
@@ -104,3 +104,21 @@ Las correcciones se hacen en el Word; aquí solo quedan documentadas.
 | Flores-Gómez & Dauzère-Pérès (2026), *Annals of Operations Research*: «Makespan service level for the flexible job-shop scheduling problem under machine-related uncertainty» | Maximiza el *makespan service level* (probabilidad de terminar antes de un plazo) con incertidumbre ligada al estado de la máquina, que afecta a todas sus operaciones | Su *service level* es nuestro P(cumplir); su incertidumbre por máquina es parecida a muestrear Dₖ por día. Ellos optimizan el plan; nosotros lo simulamos y buscamos palancas de gestión |
 | Rokoss et al. (2024) | Ya estaba entre los 27 (fila 7) | — |
 
+
+
+## 8. Cómo validan los 34 artículos de la tesis final (8/11/2026)
+
+La tesis final usa 34 artículos (`TESIS - WORD/Articulos Tesis/` (fuera del repo), nombres `Autor_año_tema.pdf`). Frente a los 27 de arriba se agregan, entre otros, Akpan 2025, Alaoua 2025, Ba 2023, Barros 2023, Bauer 2026, Flores-Gómez 2026, Hagedorn 2022, Maierhofer 2025, Mehdiyev 2025, Song 2024, Sultan 2026, Vuzem 2025, Wolf 2026 y Yu 2025. Se revisaron por **cómo validan**, para diseñar el Capítulo V ([plan/09](../plan/09_plan_validacion.md)):
+
+| Patrón de validación | Artículos | Qué tomamos |
+|---|---|---|
+| Simulación de eventos discretos con datos reales de la empresa | Woschank 2024 (aleatorización, replicación, bloqueo; 2 700 corridas), Mundt & Lödding 2025 (3 estudios: básico, carga 95/100/105 %, robustez), Akpan 2025 (pasos de un estudio de simulación), Vuzem 2025 | El gemelo como «verdad», escenarios de carga, réplicas y bloqueo por semilla |
+| Réplicas estocásticas frente al plan del practicante, riesgo calibrado con registros | Sultan 2026 (−46 % frente a la heurística del practicante; probabilidad de riesgo 15 % de registros históricos) | A0 como línea base; calibración de parámetros estocásticos con la historia |
+| Monte Carlo sobre niveles de incertidumbre (experimentos numéricos) | Alaoua 2025 (1 000 réplicas por configuración, σ y umbrales), Ba 2023 (19 instancias, 12 niveles de falla), Flores-Gómez 2026 (nivel de servicio por escenarios) | Diseño factorial de escenarios; P(cumplir) como nivel de servicio |
+| Números aleatorios comunes y pruebas pareadas | Yu 2025 (CRN, Wilcoxon de dos colas), Barros 2023 (Wilcoxon pareado) | Comparaciones pareadas proyecto × semilla |
+| Cobertura de intervalos y comparación de modelos | Mehdiyev 2025 (QRF, PICP, MPIW, Friedman–Nemenyi), Song 2024 (PICP frente a la confianza nominal) | Indicadores I8–I9 y prueba entre modelos de C2 |
+| Plan humano / datos maestros como línea base | Roblek 2024 (humano frente a IA frente a lo real), Rokoss 2024 (línea base = media histórica), Reiners 2025 (origen rodante; simulación sobre datos históricos para el beneficio) | Backtest real *ex ante* (R1) y anclaje al cotizador |
+| Juicio de expertos de la planta | Hollerweger 2026 (equipo multifuncional), Maierhofer 2025 (sesión con un jefe de producción) | Componente real R2 |
+| Deriva y calibración | Bauer 2026 (calibración bajo deriva, Brier), Wolf 2026 (benchmark sintético de detección de deriva) | Experimento N6 del lazo C4 con deriva conocida |
+
+Ninguno combina QRF + Monte Carlo de capacidad + penalidad con una validación retrospectiva contra la historia de la empresa. Ese diseño es el aporte metodológico del Capítulo V.

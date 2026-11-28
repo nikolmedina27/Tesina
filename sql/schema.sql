@@ -32,7 +32,7 @@ CREATE TABLE tipo_estructura (
 );
 
 -- =====================================================================
--- CAPA 1 · DATOS HISTÓRICOS (cargados desde extras/ por scripts/build_db.py)
+-- CAPA 1 · DATOS HISTÓRICOS (cargados desde xtra/originales_empresa/ por scripts/build_db.py)
 -- =====================================================================
 CREATE TABLE proyecto (
     id                  INTEGER PRIMARY KEY,
@@ -43,7 +43,7 @@ CREATE TABLE proyecto (
     nombre              TEXT NOT NULL,
     tipo_estructura_id  INTEGER REFERENCES tipo_estructura(id),
     toneladas           REAL,
-    fuente_tonelaje     TEXT CHECK (fuente_tonelaje IN ('Estimada','Dato real') OR fuente_tonelaje IS NULL),
+    fuente_tonelaje     TEXT CHECK (fuente_tonelaje IN ('Estimada','Dato real','Imputada','Simulada') OR fuente_tonelaje IS NULL),
     fecha_inicio        TEXT,
     fecha_fin_plan      TEXT,
     fecha_fin_real      TEXT,
@@ -51,8 +51,36 @@ CREATE TABLE proyecto (
     dias_retraso_hab    REAL,
     presupuesto         REAL,                    -- monto del contrato (falta recolectar)
     moneda              TEXT,
-    en_muestra          INTEGER NOT NULL DEFAULT 0,
-    motivo_exclusion    TEXT                     -- por confirmar con la empresa
+    origen_presupuesto  TEXT CHECK (origen_presupuesto IN ('Contrato','Cotización','Imputado') OR origen_presupuesto IS NULL),
+    en_muestra          INTEGER NOT NULL DEFAULT 0,  -- 25 con detalle por proceso (Proyectos_muestra_25 Dep.xlsx)
+    motivo_exclusion    TEXT,                    -- por confirmar con la empresa
+    -- muestra de estudio de la tesis (3.7.2, versión del 8/11/2026): los mismos 25 de en_muestra; 13 excluidos por 5 criterios
+    en_muestra_tesis    INTEGER NOT NULL DEFAULT 0,
+    criterio_exclusion  TEXT CHECK (criterio_exclusion IN ('Obra civil predominante','Equipo especial no comparable',
+                                    'COVID-19 (mar-ago 2020)','Plazo mayor al doble de la mediana',
+                                    'Registro duplicado, incompleto o inconsistente') OR criterio_exclusion IS NULL),
+    exclusion_confirmada INTEGER,            -- 1 = criterio evidente por el proyecto; 0 = asignación propuesta, confirmar
+    -- contexto a recolectar con la empresa (docs/analisis/10 §2.3); NULL = todavía no se sabe
+    causa_atraso        TEXT CHECK (causa_atraso IN ('Pintura/granallado externo','Material','Ingeniería/RFI',
+                                    'Capacidad de planta','Contratista','Cliente','Otra') OR causa_atraso IS NULL),
+    causa_detalle       TEXT,
+    contratista         TEXT,
+    fecha_aprob_planos  TEXT,
+    fecha_llegada_material TEXT,
+    fecha_salida_pintura   TEXT,
+    fecha_regreso_pintura  TEXT
+);
+
+-- Procedencia: de dónde sale cada columna que no es medición directa. Permite filtrar «solo real»
+-- en cualquier análisis y declarar lo construido, imputado o simulado.
+CREATE TABLE procedencia (
+    id              INTEGER PRIMARY KEY,
+    tabla           TEXT NOT NULL,
+    columna         TEXT NOT NULL,
+    proyecto_id     INTEGER REFERENCES proyecto(id),   -- NULL = aplica a toda la columna
+    origen          TEXT NOT NULL CHECK (origen IN ('Real','Construido','Estimado','Imputado','Simulado','Vacío')),
+    regla           TEXT NOT NULL,                     -- cómo se obtuvo
+    fuente          TEXT                               -- archivo o script
 );
 
 -- Un registro = un proceso de un proyecto (unidad de modelado de C2)
@@ -279,6 +307,35 @@ SELECT anio,
        ROUND(100.0 * SUM(dias_retraso <= 0) / COUNT(*), 1) AS otd_pct,
        ROUND(AVG(MAX(dias_retraso, 0)), 2)        AS retraso_prom
 FROM proyecto GROUP BY anio;
+
+-- Línea base de la tesis (Tabla 14) sobre la muestra de estudio de 25 proyectos. El lead time en días hábiles
+-- (lunes a sábado) lo calcula scripts/linea_base.py; aquí va en días calendario.
+CREATE VIEW v_linea_base_tesis AS
+SELECT COUNT(*)                                                        AS proyectos,
+       SUM(dias_retraso <= 0)                                          AS cumplen,
+       ROUND(100.0 * SUM(dias_retraso <= 0) / COUNT(*), 1)             AS otd_pct,
+       ROUND(AVG(MAX(dias_retraso, 0)), 2)                             AS retraso_prom,
+       ROUND(AVG(CASE WHEN dias_retraso > 0 THEN dias_retraso END), 2) AS retraso_prom_atrasados,
+       MAX(dias_retraso)                                               AS retraso_max,
+       ROUND(AVG(CASE WHEN dias_retraso > 0 THEN dias_retraso END), 2) AS penalidad_prom_atrasados_pct,
+       ROUND(AVG(julianday(fecha_fin_plan) - julianday(fecha_inicio)), 1) AS plazo_cal_prom
+FROM proyecto WHERE en_muestra_tesis = 1;
+
+-- Contexto por proyecto derivable de la historia real (sin supuestos)
+CREATE VIEW v_proyecto_contexto AS
+SELECT p.id, p.n_registro, p.anio, p.en_muestra, p.cliente,
+       CAST(strftime('%m', p.fecha_inicio) AS INTEGER)                AS mes_inicio,
+       ROUND(julianday(p.fecha_fin_plan) - julianday(p.fecha_inicio))  AS plazo_cal,
+       p.dias_retraso,
+       CASE WHEN p.dias_retraso > 0 THEN 1 ELSE 0 END                  AS atrasado,
+       (SELECT COUNT(*) FROM proyecto q WHERE q.id <> p.id
+          AND q.fecha_inicio <= p.fecha_inicio AND q.fecha_fin_real >= p.fecha_inicio) AS activos_al_inicio,
+       (SELECT COUNT(*) FROM proyecto q WHERE q.id <> p.id
+          AND q.fecha_inicio <= p.fecha_fin_plan AND q.fecha_fin_real >= p.fecha_inicio) AS solapados,
+       (SELECT COUNT(*) FROM proyecto q WHERE q.cliente = p.cliente
+          AND q.fecha_inicio < p.fecha_inicio)                          AS proyectos_previos_cliente,
+       p.toneladas, p.fuente_tonelaje, p.tipo_estructura_id, p.causa_atraso
+FROM proyecto p;
 
 CREATE VIEW v_hh_por_tipo AS
 SELECT t.nombre AS tipo_estructura, COUNT(*) AS proyectos,

@@ -498,7 +498,7 @@ def curva_s_proyecto(pid: int, u=Depends(usuario_actual), p=Depends(plat)):
 # ------------------------------------------------------------------ importación del formato único
 @app.get('/api/plantilla')
 def plantilla(u=Depends(usuario_actual)):
-    f = RAIZ / 'entregables' / 'Formato_Unico_Steelser_v1.xlsx'
+    f = RAIZ / 'xtra' / 'entregables' / 'Formato_Unico_Steelser_v1.xlsx'
     if not f.exists():
         raise HTTPException(404, 'Falta la plantilla: ejecute py scripts/generar_formato_unico.py')
     return FileResponse(f, filename=f.name, media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')

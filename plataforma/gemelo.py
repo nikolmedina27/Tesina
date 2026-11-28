@@ -50,12 +50,12 @@ def registrar(app, hist, usuario_actual):
         res = _q(con, "SELECT politica, pid, compromiso, fin, tarde, costo, intervenciones FROM gem_resultado WHERE replica=(SELECT MIN(replica) FROM gem_resultado)")
         el = _q(con, 'SELECT id, tipo, nombre, proceso_orden, x, z, ancho, largo, alto, rot, capacidad FROM sim_planta_elemento ORDER BY id')
         resumen = None
-        f = RAIZ / 'data' / 'exp6_resumen.csv'
+        f = RAIZ / 'data' / 'resultados' / 'exp6_resumen.csv'
         if f.exists():
             resumen = json.loads(pd.read_csv(f).fillna('').to_json(orient='records'))
         personal = _q(con, 'SELECT nombre, grupo, rol FROM gem_personal ORDER BY id')
         alerta = None
-        f = RAIZ / 'data' / 'exp6_alerta.csv'
+        f = RAIZ / 'data' / 'resultados' / 'exp6_alerta.csv'
         if f.exists():
             alerta = json.loads(pd.read_csv(f).to_json(orient='records'))
         return dict(politicas=pols, todas_politicas=todas, proyectos=json.loads(pr.to_json(orient='records')),

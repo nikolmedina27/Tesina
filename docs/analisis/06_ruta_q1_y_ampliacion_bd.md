@@ -1,6 +1,6 @@
 # 06 · Ruta a Q1 y qué agregar a la BD (a partir de los 27 papers)
 
-Complementa [03_potencial_q1.md](03_potencial_q1.md) con lo que mostró la literatura de `papers/` ([05](05_literatura_papers.md)) y los resultados del banco de pruebas ([04](04_resultados_banco_pruebas.md)).
+Complementa [03_potencial_q1.md](03_potencial_q1.md) con lo que mostró la literatura de `Articulos Tesis/` (fuera del repo) ([05](05_literatura_papers.md)) y los resultados del banco de pruebas ([04](04_resultados_banco_pruebas.md)).
 
 ## 1. Qué cambia respecto de lo que ya sabíamos
 

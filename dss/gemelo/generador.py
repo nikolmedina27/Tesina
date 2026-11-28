@@ -108,6 +108,69 @@ def _reparto(total, pesos, rng, sigma=0.25):
     return total * w / w.sum()
 
 
+def armar(p, rng, cid):
+    """Lotes, paquetes de ingeniería, RFIs, cambios de alcance y plazos externos de un proyecto (SIMULADO). Devuelve el
+    último id de conjunto usado. Se usa para la historia y para los proyectos nuevos del experimento 11."""
+    tipo, ton, feats, hh, contr = p.tipo, p.ton, p.feats, p.hh, p.contratista
+    # lotes (conjuntos)
+    n = int(max(12, round(ton * 1000 / PESO_MEDIO[tipo])))
+    kg = _reparto(ton * 1000.0, np.ones(n), rng, sigma=0.7)
+    piezas = np.maximum(1, np.round(_reparto(feats['piezas_por_t'] * ton, kg ** 0.6 + 1, rng, 0.3))).astype(int)
+    p.paquetes = int(np.clip(round(n / 35), 3, 8))
+    paquete = np.sort(rng.integers(0, p.paquetes, n))
+    es_plancha = rng.random(n) < np.clip(feats['pct_planchas'] * 1.4, 0.05, 0.9)
+    rosca = rng.random(n) < 0.10
+    doblez = rng.random(n) < 0.07
+    hh_maq = {
+        'sierra': _reparto(hh[2], kg * (~es_plancha + .15), rng),
+        'cizalla': _reparto(hh[3], piezas.astype(float), rng),
+        'cnc': _reparto(hh[4], kg * (es_plancha + .05), rng),
+        'roscado': _reparto(hh[5], rosca + 0.02, rng),
+        'armado': _reparto(hh[7], piezas ** 0.8 * kg ** 0.2, rng),
+        'soldeo': _reparto(hh[8], kg ** 0.9, rng),
+        'limpieza': _reparto(hh[9], piezas ** 0.6 * kg ** 0.3, rng),
+    }
+    q_nc = CONTRATISTAS[contr][1] * 0.06
+    orden_el = np.argsort(-kg)
+    for k in range(n):
+        pos = int(np.where(orden_el == k)[0][0]) / n
+        el = ELEMENTOS[min(int(pos * len(ELEMENTOS)), len(ELEMENTOS) - 1)] if not rosca[k] else ELEMENTOS[-1]
+        if es_plancha[k] and not rosca[k]:
+            el = ('Placa / conexión', 'PL 3/8"', 0.3)
+        cid += 1
+        p.conjuntos.append(Conjunto(
+            id=cid, pid=p.pid, indice=k + 1, paquete=int(paquete[k]), elemento=el[0], perfil=el[1], kg=float(kg[k]),
+            n_piezas=int(piezas[k]), largo=float(np.clip(rng.normal(7.5, 2.5) * el[2] ** .2, 1.0, 12.0)),
+            hh={o: float(v[k]) for o, v in hh_maq.items() if v[k] > 0.05},
+            doblez=bool(doblez[k]), nc=bool(rng.random() < q_nc)))
+    # RFIs del cliente y cambios de alcance
+    for _ in range(int(rng.poisson(0.7))):
+        p.rfis.append((int(rng.integers(p.paquetes)), float(np.exp(rng.normal(np.log(5), 0.5)))))
+    for _ in range(int(rng.poisson(0.3))):
+        extra = max(2, int(n * rng.uniform(0.03, 0.08)))
+        nuevos = []
+        for _k in range(extra):
+            base = p.conjuntos[int(rng.integers(n))]
+            cid += 1
+            c = Conjunto(id=cid, pid=p.pid, indice=len(p.conjuntos) + 1, paquete=p.paquetes - 1, elemento=base.elemento,
+                         perfil=base.perfil, kg=base.kg, n_piezas=base.n_piezas, largo=base.largo,
+                         hh={o: h * float(np.exp(rng.normal(0, .2))) for o, h in base.hh.items()}, doblez=base.doblez,
+                         nc=bool(rng.random() < q_nc), adicional=True)
+            p.conjuntos.append(c)
+            nuevos.append(c.id)
+        p.cambios.append((float(rng.uniform(0.5, 0.8)), nuevos))
+    # proveedores y servicios externos (k-ésimo envío → k-ésimo plazo)
+    for k in range(p.paquetes):
+        d = float(np.exp(rng.normal(np.log(6), 0.35)))
+        if rng.random() < 0.18:
+            d += float(rng.uniform(4, 14))
+        p.lead_compra[k] = d
+    p.lead_doblez = [float(np.exp(rng.normal(np.log(4), 0.35))) for _ in range(40)]
+    p.lead_pintura = [float(np.exp(rng.normal(np.log(7), 0.35)) + (rng.uniform(5, 12) if rng.random() < .12 else 0))
+                      for _ in range(40)]
+    return cid
+
+
 def generar(con, semilla=SEMILLA):
     """Devuelve (proyectos, paradas) con todo lo necesario para el gemelo."""
     rng0 = np.random.default_rng(semilla)
@@ -151,62 +214,7 @@ def generar(con, semilla=SEMILLA):
                       ini=ini, fp=a_fecha(r.fp), fr=a_fecha(r.fr), en_muestra=muestra,
                       presupuesto=float(ton * PRECIO_T * np.exp(rng.normal(0, .15))), contratista=contr, crew=crew,
                       feats=feats, hh_ratio=hh_ratio, phi=phi, hh=hh, semilla=int(rng.integers(1 << 30)))
-        # lotes (conjuntos)
-        n = int(max(12, round(ton * 1000 / PESO_MEDIO[tipo])))
-        kg = _reparto(ton * 1000.0, np.ones(n), rng, sigma=0.7)
-        piezas = np.maximum(1, np.round(_reparto(feats['piezas_por_t'] * ton, kg ** 0.6 + 1, rng, 0.3))).astype(int)
-        p.paquetes = int(np.clip(round(n / 35), 3, 8))
-        paquete = np.sort(rng.integers(0, p.paquetes, n))
-        es_plancha = rng.random(n) < np.clip(feats['pct_planchas'] * 1.4, 0.05, 0.9)
-        rosca = rng.random(n) < 0.10
-        doblez = rng.random(n) < 0.07
-        hh_maq = {
-            'sierra': _reparto(hh[2], kg * (~es_plancha + .15), rng),
-            'cizalla': _reparto(hh[3], piezas.astype(float), rng),
-            'cnc': _reparto(hh[4], kg * (es_plancha + .05), rng),
-            'roscado': _reparto(hh[5], rosca + 0.02, rng),
-            'armado': _reparto(hh[7], piezas ** 0.8 * kg ** 0.2, rng),
-            'soldeo': _reparto(hh[8], kg ** 0.9, rng),
-            'limpieza': _reparto(hh[9], piezas ** 0.6 * kg ** 0.3, rng),
-        }
-        q_nc = CONTRATISTAS[contr][1] * 0.06
-        orden_el = np.argsort(-kg)
-        for k in range(n):
-            pos = int(np.where(orden_el == k)[0][0]) / n
-            el = ELEMENTOS[min(int(pos * len(ELEMENTOS)), len(ELEMENTOS) - 1)] if not rosca[k] else ELEMENTOS[-1]
-            if es_plancha[k] and not rosca[k]:
-                el = ('Placa / conexión', 'PL 3/8"', 0.3)
-            cid += 1
-            p.conjuntos.append(Conjunto(
-                id=cid, pid=p.pid, indice=k + 1, paquete=int(paquete[k]), elemento=el[0], perfil=el[1], kg=float(kg[k]),
-                n_piezas=int(piezas[k]), largo=float(np.clip(rng.normal(7.5, 2.5) * el[2] ** .2, 1.0, 12.0)),
-                hh={o: float(v[k]) for o, v in hh_maq.items() if v[k] > 0.05},
-                doblez=bool(doblez[k]), nc=bool(rng.random() < q_nc)))
-        # RFIs del cliente y cambios de alcance
-        for _ in range(int(rng.poisson(0.7))):
-            p.rfis.append((int(rng.integers(p.paquetes)), float(np.exp(rng.normal(np.log(5), 0.5)))))
-        for _ in range(int(rng.poisson(0.3))):
-            extra = max(2, int(n * rng.uniform(0.03, 0.08)))
-            nuevos = []
-            for _k in range(extra):
-                base = p.conjuntos[int(rng.integers(n))]
-                cid += 1
-                c = Conjunto(id=cid, pid=p.pid, indice=len(p.conjuntos) + 1, paquete=p.paquetes - 1, elemento=base.elemento,
-                             perfil=base.perfil, kg=base.kg, n_piezas=base.n_piezas, largo=base.largo,
-                             hh={o: h * float(np.exp(rng.normal(0, .2))) for o, h in base.hh.items()}, doblez=base.doblez,
-                             nc=bool(rng.random() < q_nc), adicional=True)
-                p.conjuntos.append(c)
-                nuevos.append(c.id)
-            p.cambios.append((float(rng.uniform(0.5, 0.8)), nuevos))
-        # proveedores y servicios externos (k-ésimo envío → k-ésimo plazo)
-        for k in range(p.paquetes):
-            d = float(np.exp(rng.normal(np.log(6), 0.35)))
-            if rng.random() < 0.18:
-                d += float(rng.uniform(4, 14))
-            p.lead_compra[k] = d
-        p.lead_doblez = [float(np.exp(rng.normal(np.log(4), 0.35))) for _ in range(40)]
-        p.lead_pintura = [float(np.exp(rng.normal(np.log(7), 0.35)) + (rng.uniform(5, 12) if rng.random() < .12 else 0))
-                          for _ in range(40)]
+        cid = armar(p, rng, cid)
         proyectos.append(p)
     return proyectos, generar_paradas(semilla)
 

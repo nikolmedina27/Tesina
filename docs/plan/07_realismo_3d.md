@@ -13,7 +13,7 @@ El realismo no es una contribución científica, pero sí sirve para el experime
 | Personas | **Microsoft Rocketbox** ([GitHub](https://github.com/microsoft/Microsoft-Rocketbox)): 115 avatares realistas, con esqueleto, formato FBX, licencia **MIT** desde dic. 2020 | Mejor candidato para personas realistas; hay que convertir FBX → GLB y asignarles animaciones |
 | Personas | **MakeHuman**: lo que se exporta queda en **CC0**; permite elegir cuerpo, ropa y casco | Alternativa para generar operarios con ropa de trabajo |
 | Personas | **Quaternius, Kenney, KayKit**: CC0, glTF, animados, pero **estilizados** (low-poly) | Sirven de respaldo y para animaciones; no son «realistas» |
-| Personas | **Mixamo** (animaciones y personajes muy usados): el archivo **no se puede redistribuir** | No se sube al repositorio público; solo local (como `extras/`) si se decide usarlo |
+| Personas | **Mixamo** (animaciones y personajes muy usados): el archivo **no se puede redistribuir** | No se sube al repositorio público; solo local (como `xtra/originales_empresa/`) si se decide usarlo |
 | Máquinas | Búsquedas de sierra de cinta, cizalla-punzonadora y mesa de plasma **no dieron modelos CC0** de calidad (los de Sketchfab son por modelo y de licencia variable; GrabCAD no es redistribuible) | Las cuatro máquinas hay que **construirlas nosotros**, a partir de fotos y manuales de Steelser |
 
 Las licencias hay que **verificar archivo por archivo** al descargar y registrarlas en `plataforma/web/vendor/LICENCIAS.md`.

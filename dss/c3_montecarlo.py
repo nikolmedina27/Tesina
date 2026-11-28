@@ -141,8 +141,16 @@ class Cotizador:
         self.par_cuad = modelo_cuadrilla(con)
         self.par_ext = modelo_dias_externos(con)
         self.carga = CargaTaller(con, self.dias_cal)
+        self.corte = None
         self.escala = 1.0                       # factor de ritmo del proyecto (anclaje a la estimación del cotizador)
         self.lam = LAM_DEFECTO                  # solapes del CRP; el gemelo los recalibra con el tareo (dss/gemelo/calibrar_dss.py)
+
+    def ajustar_referencias(self, hasta):
+        """Reajusta cuadrilla y plazo externo solo con los proyectos terminados antes de `hasta`."""
+        self.corte = hasta
+        self.par_cuad = modelo_cuadrilla(self.con, hasta=hasta)
+        self.par_ext = modelo_dias_externos(self.con, hasta=hasta)
+        return self
 
     def cotizar(self, proy, R=1000, alpha=0.8, mtbf=MTBF_DEFECTO, semilla=1, lam=None, carga_extra=0.0,
                 sin_disponibilidad=False, sin_carga=False, rho=None, restante=None, mult=None, mult_desde=0, esperas=None,
@@ -198,8 +206,8 @@ class Cotizador:
         rng = np.random.default_rng(semilla)
         hh_ratio = proy.ton * self.rv.loc[proy.tipo].values
         crew = proy.cuadrilla if proy.cuadrilla is not None else cuadrilla(self.par_cuad, proy.ton)
-        q_phi, _ = self.predictor.cuantiles(proy, TAUS)
-        hh = (hh_ratio * q_phi[:, list(TAUS).index(0.50)])[None]
+        # φ = 1: el colchón fijo es una línea base independiente de C2 (no usa la mediana del predictor evaluado)
+        hh = hh_ratio[None].astype(float)
         ext = (proy.ext_dias if proy.ext_dias is not None else dias_externos(self.par_ext, proy.ton))[None].astype(float)
         ext[:, 1] += dias_capas(proy)
         u = np.minimum(self.carga.u(proy.inicio, excluir=proy.id, T=T_DIAS), 0.9)

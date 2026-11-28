@@ -6,8 +6,8 @@ Version=1.0
 Name=SteelPlan
 GenericName=Gestión de proyectos metalmecánicos
 Comment=Cotiza plazos, programa la cartera, mantenimiento de máquinas, Gantt, curva S y tableros (Steelser S.A.C.)
-Exec="RUTA_PROYECTO/scripts/steelplan-launch.sh"
-TryExec=RUTA_PROYECTO/scripts/steelplan-launch.sh
+Exec="RUTA_PROYECTO/lanzador/steelplan-launch.sh"
+TryExec=RUTA_PROYECTO/lanzador/steelplan-launch.sh
 Icon=RUTA_PROYECTO/plataforma/web/icono.png
 Terminal=false
 Categories=Office;ProjectManagement;
@@ -18,20 +18,20 @@ Actions=gerencia;produccion;programacion;mantenimiento;tv;
 
 [Desktop Action gerencia]
 Name=Tablero de gerencia
-Exec="RUTA_PROYECTO/scripts/steelplan-launch.sh" --ruta=tgerencia
+Exec="RUTA_PROYECTO/lanzador/steelplan-launch.sh" --ruta=tgerencia
 
 [Desktop Action produccion]
 Name=Tablero de producción
-Exec="RUTA_PROYECTO/scripts/steelplan-launch.sh" --ruta=tproduccion
+Exec="RUTA_PROYECTO/lanzador/steelplan-launch.sh" --ruta=tproduccion
 
 [Desktop Action programacion]
 Name=Programación de la cartera
-Exec="RUTA_PROYECTO/scripts/steelplan-launch.sh" --ruta=programacion
+Exec="RUTA_PROYECTO/lanzador/steelplan-launch.sh" --ruta=programacion
 
 [Desktop Action mantenimiento]
 Name=Mantenimiento de máquinas
-Exec="RUTA_PROYECTO/scripts/steelplan-launch.sh" --ruta=mant
+Exec="RUTA_PROYECTO/lanzador/steelplan-launch.sh" --ruta=mant
 
 [Desktop Action tv]
 Name=Modo TV (pantalla de planta)
-Exec="RUTA_PROYECTO/scripts/steelplan-launch.sh" --ruta=tv
+Exec="RUTA_PROYECTO/lanzador/steelplan-launch.sh" --ruta=tv

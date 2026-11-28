@@ -76,8 +76,8 @@ if __name__ == '__main__':
     plan_cot = 'plan' in sys.argv
     sufijo = '_plan_cotizador' if plan_cot else ''
     d = main(plan_cotizador=plan_cot)
-    d.to_csv(Path(__file__).resolve().parent.parent / 'data' / f'exp3_frontera_raw{sufijo}.csv', index=False)
+    d.to_csv(Path(__file__).resolve().parent.parent / 'data' / 'resultados' / f'exp3_frontera_raw{sufijo}.csv', index=False)
     s = resumir(d)
-    s.to_csv(Path(__file__).resolve().parent.parent / 'data' / f'exp3_frontera{sufijo}.csv', index=False)
+    s.to_csv(Path(__file__).resolve().parent.parent / 'data' / 'resultados' / f'exp3_frontera{sufijo}.csv', index=False)
     pd.set_option('display.width', 200)
     print(s.round(2).to_string(index=False))

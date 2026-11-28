@@ -26,15 +26,28 @@ def pinball(y, q, tau):
     return np.mean(np.maximum(tau * d, (tau - 1) * d))
 
 
-def correr(con, mundo):
+def particiones(df, modo='rolling', minimo=6):
+    """(pid, máscara de entrenamiento). 'rolling': solo proyectos TERMINADOS antes del inicio del evaluado
+    (rolling-origin, sin mirar el futuro); 'lopo': todos los demás (leave-one-project-out, optimista)."""
+    for p in df.pid.unique():
+        te = (df.pid == p).values
+        if modo == 'lopo':
+            yield p, ~te
+            continue
+        tr = (df.fin < df.loc[te, 'ini'].iloc[0]).values & ~te
+        if df.pid[tr].nunique() >= minimo:
+            yield p, tr
+
+
+def correr(con, mundo, modo='rolling'):
     df = dataset(con, mundo)
     X = X_de(df)
-    pids = df.pid.unique()
+    evaluados = []
     pred = {k: np.zeros(len(df)) for k in ['Ratio vigente', 'Regresión lineal', 'RF puntual', 'Empírico', 'GBM cuantílico', 'QRF', 'QRF + conformal']}
     q = {k: np.zeros((len(df), 3)) for k in ['Empírico', 'GBM cuantílico', 'QRF', 'QRF + conformal']}
-    for p in pids:
+    for p, tr in particiones(df, modo):
         te = (df.pid == p).values
-        tr = ~te
+        evaluados.append(p)
         pred['Ratio vigente'][te] = 0.0
         pred['Regresión lineal'][te] = LinearRegression().fit(X[tr], df.logphi[tr]).predict(X[te])
         pred['RF puntual'][te] = RandomForestRegressor(200, min_samples_leaf=4, max_features=0.6, random_state=0).fit(X[tr], df.logphi[tr]).predict(X[te])
@@ -53,6 +66,10 @@ def correr(con, mundo):
             qq, _ = modelo.cuantiles(proy, TAUS)
             q[nombre][te] = np.log(qq)
             pred[nombre][te] = np.log(qq[:, 1])
+    ev = df.pid.isin(evaluados).values             # en rolling-origin solo se puntúan los proyectos con historia
+    df, X = df[ev].reset_index(drop=True), X[ev]
+    pred = {k: v[ev] for k, v in pred.items()}
+    q = {k: v[ev] for k, v in q.items()}
     filas = []
     real = df.hh_real.values
     ratio = df.hh_ratio.values
@@ -75,9 +92,11 @@ if __name__ == '__main__':
     con = conectar()
     nombres = dict(con.execute('SELECT id, nombre FROM sim_mundo'))
     out = []
+    modo = 'lopo' if '--lopo' in sys.argv else 'rolling'
     for m in sorted(nombres):
-        r = correr(con, m)
-        print(f'\n=== {nombres[m]} (LOPO, 25 proyectos) ===')
+        r = correr(con, m, modo)
+        print(f'\n=== {nombres[m]} ({modo}) ===')
         print(r.to_string())
-        out.append(r.assign(mundo=nombres[m]))
-    pd.concat(out).to_csv(Path(__file__).resolve().parent.parent / 'data' / 'exp1_resultados.csv')
+        out.append(r.assign(mundo=nombres[m], validacion=modo))
+    nombre = 'exp1_resultados.csv' if modo == 'lopo' else 'exp1_resultados_rolling.csv'
+    pd.concat(out).to_csv(Path(__file__).resolve().parent.parent / 'data' / 'resultados' / nombre)

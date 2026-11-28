@@ -10,7 +10,7 @@
 | 2 · Modelo de planta | ✅ Layout por plantilla, personal, asignaciones, material y lotes simulados en SQL (`dss/simulador_planta.py`). ⏳ Editor 2D, plano medido, tabla operativa en `plataforma.db` | `tests/test_planta.py` |
 | 3 · Escena 3D | ✅ (reemplazada por `plataforma/web/gemelo3d.js`) vista *Planta 3D* en SteelPlan: clic, panel, línea de tiempo, techos y etiquetas. ⏳ Modo «Riesgo» por colores, arrastrar cuadrillas | verificado en el navegador |
 | 4 · Gestión | 🟡 Palancas, evaluar, sugerir y probar en la escena. ⏳ Arrastrar y soltar, guardar decisiones (`decision`) | `plataforma/planta.py` |
-| 5 · Validación | 🟡 Estudio retrospectivo con 6 políticas (`dss/retrospectivo.py`, `scripts/exp5_retrospectivo.py`, [analisis/08](../analisis/08_retrospectivo_planta3d.md)). ⏳ Datos reales, piloto en paralelo, experimento 2D vs. 3D con usuarios | `data/exp5_*.csv` |
+| 5 · Validación | 🟡 Estudio retrospectivo con 6 políticas (`dss/retrospectivo.py`, `scripts/exp5_retrospectivo.py`, [analisis/08](../analisis/08_retrospectivo_planta3d.md)). ⏳ Datos reales, piloto en paralelo, experimento 2D vs. 3D con usuarios | `data/resultados/exp5_*.csv` |
 
 Hallazgo de esta implementación: el re-pronóstico de proyectos en curso tenía un defecto (cada proceso ya terminado tardaba un día en «registrarse» y retrasaba toda la cadena de precedencias, unos 5 a 11 días de pesimismo). Se corrigió dándole al motor el avance inicial real (`avance0`); también mejora el re-pronóstico de SteelPlan.
 

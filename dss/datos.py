@@ -38,11 +38,17 @@ def ratio_vigente(con):
     return r.pivot(index='tipo', columns='o', values='hh_por_t').loc[TIPOS]
 
 
-def modelo_cuadrilla(con):
-    """Cuadrilla típica por proceso en función de las toneladas: personas ≈ a · t^b (ajuste log-log)."""
+def _corte(hasta):
+    return '' if hasta is None else ' AND p.fecha_fin_real < ?', () if hasta is None else (str(hasta),)
+
+
+def modelo_cuadrilla(con, hasta=None):
+    """Cuadrilla típica por proceso en función de las toneladas: personas ≈ a · t^b (ajuste log-log).
+    `hasta`: solo proyectos terminados antes de esa fecha (sin mirar el futuro al cotizar)."""
+    w, prm = _corte(hasta)
     d = pd.read_sql('''SELECT pr.orden o, p.toneladas t, pp.n_personas n FROM proyecto_proceso pp
                        JOIN proyecto p ON p.id=pp.proyecto_id JOIN proceso pr ON pr.id=pp.proceso_id
-                       WHERE p.en_muestra=1''', con)
+                       WHERE p.en_muestra=1''' + w, con, params=prm)
     par = {}
     for o, g in d.groupby('o'):
         if g.n.nunique() == 1:
@@ -53,11 +59,13 @@ def modelo_cuadrilla(con):
     return par
 
 
-def modelo_dias_externos(con):
-    """Plazo planificado de los servicios externos (procesos 7 y 12) vs toneladas: días ≈ a · t^b."""
+def modelo_dias_externos(con, hasta=None):
+    """Plazo planificado de los servicios externos (procesos 7 y 12) vs toneladas: días ≈ a · t^b.
+    OJO: `dias_plan` es CONSTRUIDO (reparto del Excel), no plazo medido del proveedor."""
+    w, prm = _corte(hasta)
     d = pd.read_sql('''SELECT pr.orden o, p.toneladas t, pp.dias_plan n FROM proyecto_proceso pp
                        JOIN proyecto p ON p.id=pp.proyecto_id JOIN proceso pr ON pr.id=pp.proceso_id
-                       WHERE p.en_muestra=1 AND pr.orden IN (7, 12)''', con)
+                       WHERE p.en_muestra=1 AND pr.orden IN (7, 12)''' + w, con, params=prm)
     par = {}
     for o, g in d.groupby('o'):
         b, a = np.polyfit(np.log(g.t), np.log(g.n), 1)
@@ -75,7 +83,7 @@ def cuadrilla(par, ton):
 
 def proyectos_carga(con):
     """Los 38 proyectos con ventana y HH de máquina (ratio de su tipo; imputado si no hay toneladas)."""
-    P = pd.read_sql('''SELECT p.id pid, p.fecha_inicio ini, p.fecha_fin_real fin, p.toneladas ton, t.nombre tipo
+    P = pd.read_sql('''SELECT p.id pid, p.fecha_inicio ini, p.fecha_fin_real fin, p.fecha_fin_plan fin_plan, p.toneladas ton, t.nombre tipo
                        FROM proyecto p LEFT JOIN tipo_estructura t ON t.id=p.tipo_estructura_id
                        WHERE p.n_registro IS NOT NULL ORDER BY p.fecha_inicio, p.id''', con)
     P['ton'] = P.ton.fillna(TON_IMPUTADA)
@@ -93,7 +101,8 @@ class CargaTaller:
         self.contrib = {}
         for r in self.P.itertuples():
             i0 = int(np.searchsorted(dias_cal, np.datetime64(r.ini, 'D')))
-            dur = n_dias_laborables(r.ini, r.fin)
+            # ventana con el fin PLANIFICADO: el fin real de un proyecto en curso no se conoce al cotizar
+            dur = n_dias_laborables(r.ini, r.fin_plan)
             a, b = i0 + int(FRAC_VENTANA[0] * dur), i0 + max(int(FRAC_VENTANA[1] * dur), int(FRAC_VENTANA[0] * dur) + 1)
             hh = r.ton * rv.loc[r.tipo].values[MAQUINAS]
             self.contrib[r.pid] = (a, b, hh / ((b - a) * 8.0))

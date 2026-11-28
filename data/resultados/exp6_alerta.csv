@@ -1,0 +1,5 @@
+tramo,n,atrasados,AUC,Brier,Brier_base,MAE_fecha_dias,sesgo_fecha_dias
+0-25 % del plazo,100,34,0.784,0.196,0.226,7.9,3.1
+25-50 % del plazo,130,41,0.75,0.232,0.216,9.4,8.2
+50-75 % del plazo,132,44,0.681,0.239,0.224,9.1,7.8
+75-100 % del plazo,93,49,0.78,0.321,0.303,7.0,6.0

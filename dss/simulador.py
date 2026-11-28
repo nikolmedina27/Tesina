@@ -1,7 +1,8 @@
 """Generador de datos SIMULADOS anclados a los 25 proyectos reales (2021-2026).
 
-Qué es real y se respeta:  toneladas, tipo, fechas de inicio / fin planificado / fin real,
-cuadrilla y días planificados por proceso, y el ratio vigente (HH estimadas).
+Qué es real y se respeta:  tipo y fechas de inicio / fin planificado / fin real.
+CONSTRUIDO (no medido): toneladas (estimadas en 22 de 25), cuadrilla y días planificados por proceso,
+y el ratio vigente (HH estimadas).
 Qué se simula:  paradas de las 4 máquinas, plazos de servicios externos, variables del
 plano y las HH reales por proceso (variable objetivo de C2).
 

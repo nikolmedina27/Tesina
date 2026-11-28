@@ -146,3 +146,29 @@ def test_las_palancas_cuestan_y_respetan_la_plantilla_del_contratista(corrida):
     g.aplicar(pid, Palanca('personas', 8, 99))
     assert g.crews[(pid, 8)].n - antes <= CONTRATISTAS[P[8].contratista][2]          # nunca más gente que la plantilla del contratista
     assert g.aplicar(pid, Palanca('horas_extra', 0)) == 0.0                           # lo que la planta no puede hacer no cuesta ni cambia nada
+
+
+def test_objetivo_respeta_la_holgura_y_los_atrasos_reales():
+    from types import SimpleNamespace
+    from datetime import date
+    from dss.gemelo.calibrar import objetivo, dias_lab
+    tarde = SimpleNamespace(pid=1, ini=date(2023, 1, 2), fp=date(2023, 3, 1), fr=date(2023, 3, 10))
+    assert objetivo(tarde, holgura_max=18) == tarde.fr                     # atrasado: su fecha real, sin supuesto
+    for pid in range(2, 40):
+        p = SimpleNamespace(pid=pid, ini=date(2023, 1, 2), fp=date(2023, 3, 1), fr=date(2023, 2, 27))
+        h = dias_lab(objetivo(p, holgura_max=18), p.fp) - 1
+        assert 0 <= h <= 18
+
+
+@pytest.mark.skipif(not _bd_lista(), reason='requiere la BD con el gemelo')
+def test_calibracion_robusta_devuelve_un_factor_acotado_por_proyecto():
+    from dss.datos import conectar
+    from dss.gemelo.generador import generar
+    from dss.gemelo.calibrar import calibrar_robusto
+    con = conectar()
+    P, _ = generar(con)
+    con.close()
+    f, mae, hist, err = calibrar_robusto(P, semillas=(2026, 3027), iteraciones=2, workers=2)
+    assert set(f) == {p.pid for p in P}
+    assert all(0.15 <= v <= 10.0 for v in f.values())
+    assert len(hist) == 2 and np.isfinite(mae)

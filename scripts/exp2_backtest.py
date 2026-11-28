@@ -66,7 +66,7 @@ def main(R=1000):
                                   p_fecha=p_fecha if key.startswith('A6') else np.nan))
         print(nombre, 'listo', flush=True)
     out = pd.DataFrame(filas)
-    out.to_csv(Path(__file__).resolve().parent.parent / 'data' / 'exp2_backtest.csv', index=False)
+    out.to_csv(Path(__file__).resolve().parent.parent / 'data' / 'resultados' / 'exp2_backtest.csv', index=False)
     return out
 
 

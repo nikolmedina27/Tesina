@@ -1,4 +1,4 @@
-"""Genera entregables/Formato_Unico_Steelser_v1.xlsx: el formato único de registro (Componente 1).
+"""Genera xtra/entregables/Formato_Unico_Steelser_v1.xlsx: el formato único de registro (Componente 1).
 
 Sigue las convenciones de los Excel de la empresa (control por pieza OPE-PRO-FR, clases de peso
 Liviana/Mediana/Pesada, tipos de elemento, contratistas por O.F.) y agrega lo que el modelo necesita:
@@ -15,7 +15,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
-SALIDA = RAIZ / 'entregables' / 'Formato_Unico_Steelser_v1.xlsx'
+SALIDA = RAIZ / 'xtra' / 'entregables' / 'Formato_Unico_Steelser_v1.xlsx'
 
 AZUL, CELESTE, CEL_CL, ACERO, NARANJA = '0A6ED1', '1B90FF', 'E8F3FF', '223548', 'E9730C'
 fino = Side(style='thin', color='C9CED3')

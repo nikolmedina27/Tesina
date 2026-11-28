@@ -28,7 +28,7 @@ REENTRENAN = ('jefe_taller', 'cotizador')
 def error_inicial():
     """MAPE de HH por proyecto del QRF + conformal en el escenario M2 (experimento 1), el modelo con que arranca la plataforma."""
     try:
-        with open(RAIZ / 'data' / 'exp1_resultados.csv', encoding='utf-8') as f:
+        with open(RAIZ / 'data' / 'resultados' / 'exp1_resultados.csv', encoding='utf-8') as f:
             for r in csv.DictReader(f):
                 if r['Modelo'] == 'QRF + conformal' and r['mundo'].startswith('M2'):
                     return float(r['MAPE_proyecto']) / 100

@@ -1,4 +1,4 @@
-"""Reconstruye (SIMULADA) la muestra de 25 proyectos cuando falta `extras/` y la BD tiene datos degenerados.
+"""Reconstruye (SIMULADA) la muestra de 25 proyectos cuando falta `xtra/originales_empresa/` y la BD tiene datos degenerados.
 
 Cuándo se usa: `data/steelser.db` se puede haber creado sin los Excel de la empresa (que son confidenciales y no
 están en el repo). En ese caso las 25 obras salen con toneladas idénticas (93 t) y cuadrillas de 1-4 personas, y
@@ -11,7 +11,7 @@ sentido. Este script devuelve la muestra a un estado coherente, declarado como S
   - Simula las cuadrillas por proceso (se calibra un factor por proyecto para que el motor reproduzca la
     duración real con φ = 1).
   - Recalcula las HH del ratio vigente (toneladas × ratio) y los días por proceso.
-  - Marca `fuente_tonelaje = 'Estimada'` (el esquema no admite otro valor); lo simulado se declara aquí y en la documentación.
+  - Marca `fuente_tonelaje = 'Simulada'`; lo simulado se declara aquí y en la documentación.
 
 Si la BD ya tiene toneladas distintas entre proyectos (datos reales), no hace nada.
 Uso: py scripts/reconstruir_muestra.py [--forzar]   (después: py -m dss.simulador y py -m dss.simulador_planta)
@@ -32,7 +32,7 @@ from dss.datos import DB, ratio_vigente, TIPOS                                  
 BASE = np.array([3, 1, 1, 1, 1, 1, 1, 6, 6, 3, 3, 1, 2], float)     # cuadrilla de partida; se escala por proyecto
 ESCALABLES = [j for j in range(N_PROC) if j not in MAQUINAS and j not in EXTERNOS]
 DISP = np.full((400, 4), 0.92)                                       # disponibilidad media supuesta
-FUENTE = 'Estimada'      # la restricción de la tabla solo admite 'Estimada' o 'Dato real'
+FUENTE = 'Simulada'      # valor admitido por el esquema para toneladas generadas aquí
 
 
 def toneladas_documentadas():

@@ -1,18 +1,20 @@
 # 03 · Diseño experimental y validación
 
+> **Reemplazado para la tesis por [09_plan_validacion.md](09_plan_validacion.md)** (plan del Capítulo V, 8/11/2026). Este documento queda como antecedente del diseño orientado a revista.
+
 Cómo demostrar que el DSS es mejor que la práctica actual, con el rigor que pide una revista Q1.
 
 ## Estado de implementación
 
 | Experimento | Estado | Script | Resultados |
 |---|---|---|---|
-| 1 · Predicción de HH (LOPO) | ✅ sobre datos simulados | `scripts/exp1_prediccion.py` | `data/exp1_resultados.csv`, [analisis/04](../analisis/04_resultados_banco_pruebas.md) |
-| 2 · Backtest de cotización | ✅ sobre datos simulados (variantes A0, A5, A6, A7) | `scripts/exp2_backtest.py`, `exp3_frontera.py` | `data/exp2_backtest.csv`, `data/exp3_frontera*.csv` |
-| 2 · Ablación y competidor de colchón fijo (sin conformal, sin Dₖ, sin carga del taller, ρ = 0, sin variables) | ✅ sobre datos simulados, 5 escenarios | `scripts/exp4_ablacion.py` | `data/exp4_ablacion*.csv`, [analisis/04](../analisis/04_resultados_banco_pruebas.md) |
+| 1 · Predicción de HH (LOPO) | ✅ sobre datos simulados | `scripts/exp1_prediccion.py` | `data/resultados/exp1_resultados.csv`, [analisis/04](../analisis/04_resultados_banco_pruebas.md) |
+| 2 · Backtest de cotización | ✅ sobre datos simulados (variantes A0, A5, A6, A7) | `scripts/exp2_backtest.py`, `exp3_frontera.py` | `data/resultados/exp2_backtest.csv`, `data/resultados/exp3_frontera*.csv` |
+| 2 · Ablación y competidor de colchón fijo (sin conformal, sin Dₖ, sin carga del taller, ρ = 0, sin variables) | ✅ sobre datos simulados, 5 escenarios | `scripts/exp4_ablacion.py` | `data/resultados/exp4_ablacion*.csv`, [analisis/04](../analisis/04_resultados_banco_pruebas.md) |
 | 3 · Piloto prospectivo (*shadow mode*) | ⏳ requiere cotizaciones reales | — | — |
 | 4 · Sensibilidad: Dₖ | ✅ escenario M5 (≈ 80 %) | `dss/simulador.py` | idem |
 | 4 · Sensibilidad: R, ρ, α, κ de la carga del taller, σ de plazos externos, c_o | ⏳ pendiente | — | — |
-| 5 · Retrospectivo «cómo se hizo vs. qué habría pasado» (6 políticas, palancas de gestión, sensibilidad al costo) | ✅ línea base histórica real; contrafactuales sobre variables simuladas | `scripts/exp5_retrospectivo.py` | `data/exp5_*.csv`, [analisis/08](../analisis/08_retrospectivo_planta3d.md) |
+| 5 · Retrospectivo «cómo se hizo vs. qué habría pasado» (6 políticas, palancas de gestión, sensibilidad al costo) | ✅ línea base histórica real; contrafactuales sobre variables simuladas | `scripts/exp5_retrospectivo.py` | `data/resultados/exp5_*.csv`, [analisis/08](../analisis/08_retrospectivo_planta3d.md) |
 | 6 · Calibración condicional por tamaño (conformal Mondrian) | ⏳ pendiente; motivado por los experimentos 4 y 5 (el pronóstico es pesimista y la calibración no es por tamaño) | — | — |
 | 7 · Experimento con usuarios 2D vs. 3D (tiempo y calidad de decisión, SUS) | ⏳ pendiente; ver [plan/05](05_planta_3d.md) | — | — |
 

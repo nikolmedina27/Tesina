@@ -35,7 +35,7 @@ Cola de cada recurso: fecha comprometida del proyecto (EDD), luego orden del lot
 
 | Qué | Cómo |
 |---|---|
-| 38 proyectos y 9 162 lotes | Real: lista, tipo, fechas de inicio y fin planificado, toneladas de la muestra y cuadrillas. Simulado: lotes por proyecto (≈ toneladas / 330–420 kg), kg y piezas por lote, perfil y elemento (columna, viga, tijeral, correa, placa…), qué lotes pasan por doblez (7 %) y cuáles tienen no conformidad (≈ 6 % × calidad del contratista) |
+| 38 proyectos y 8 467 lotes | Real: lista, tipo, fechas de inicio y fin planificado, toneladas de la muestra y cuadrillas. Simulado: lotes por proyecto (≈ toneladas / 330–420 kg), kg y piezas por lote, perfil y elemento (columna, viga, tijeral, correa, placa…), qué lotes pasan por doblez (7 %) y cuáles tienen no conformidad (≈ 6 % × calidad del contratista) |
 | HH por proceso y lote | Modelo oculto de φ: sesgo por proceso, piezas por tonelada (armado y soldeo), planchas (CNC y sierra), habilidad del contratista, aprendizaje (−2 %/año), escala del proyecto, umbral no lineal, efecto del proyecto (ρ ≈ 0.3) y ruido. **El QRF nunca lo ve**: aprende del tareo que registra el gemelo |
 | Proveedores, RFIs y cambios de alcance | Plazo de compra lognormal por paquete (mediana 6 días laborables, 18 % con demoras de 4 a 14 días); 0–2 RFIs por proyecto; 0–1 cambios de alcance que agregan lotes |
 | Paradas de máquina | Weibull (forma 1.3), reparación lognormal, causas del catálogo, mantenimiento preventivo |

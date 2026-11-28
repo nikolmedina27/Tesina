@@ -1,4 +1,4 @@
-"""Genera entregables/Ejemplo_importacion_OT-DEMO-001.xlsx: el formato único LLENO con datos DEMO.
+"""Genera xtra/entregables/Ejemplo_importacion_OT-DEMO-001.xlsx: el formato único LLENO con datos DEMO.
 
 Sirve para probar la importación y mostrar el avance por pieza y la curva S del proyecto de demostración.
 Las fechas se calculan desde el inicio del proyecto OT-DEMO-001 en data/plataforma.db (o hace 24 días).
@@ -17,7 +17,7 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / 'scripts'))
 from generar_formato_unico import main as generar_plantilla  # noqa: E402
 
-SALIDA = RAIZ / 'entregables' / 'Ejemplo_importacion_OT-DEMO-001.xlsx'
+SALIDA = RAIZ / 'xtra' / 'entregables' / 'Ejemplo_importacion_OT-DEMO-001.xlsx'
 OT = 'OT-DEMO-001'
 
 

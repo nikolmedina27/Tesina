@@ -1,12 +1,12 @@
-"""Construye data/steelser.db (SQLite) a partir de los archivos en extras/.
+"""Construye data/steelser.db (SQLite) a partir de los archivos en xtra/originales_empresa/.
 
 Uso:  python scripts/build_db.py
 Fuentes:
-  - extras/Tesis_TF1_Steelser.docx            -> Tabla 3 (38 proyectos 2019-2026)
-  - extras/Proyectos_muestra_25 Dep.xlsx      -> 25 proyectos x 13 procesos
-  - extras/REPORTE DE AVANCE _PROYECTOS ...   -> HH reales por OT y avance por pieza
-  - extras/Ejemplo data de un proyecto.xlsx   -> ACU de la cotización ST087
-  - extras/Cotizacion_ST087_BYPS_...pdf       -> cabecera de la cotización ST087
+  - xtra/originales_empresa/Tesis_TF1_Steelser.docx            -> Tabla 3 (38 proyectos 2019-2026)
+  - xtra/originales_empresa/Proyectos_muestra_25 Dep.xlsx      -> 25 proyectos x 13 procesos
+  - xtra/originales_empresa/REPORTE DE AVANCE _PROYECTOS ...   -> HH reales por OT y avance por pieza
+  - xtra/originales_empresa/Ejemplo data de un proyecto.xlsx   -> ACU de la cotización ST087
+  - xtra/originales_empresa/Cotizacion_ST087_BYPS_...pdf       -> cabecera de la cotización ST087
 La BD se recrea desde cero en cada ejecución.
 """
 import re
@@ -22,7 +22,7 @@ import pandas as pd
 
 warnings.filterwarnings('ignore')
 RAIZ = Path(__file__).resolve().parent.parent
-EXTRAS = RAIZ / 'extras'
+EXTRAS = RAIZ / 'xtra' / 'originales_empresa'
 DB = RAIZ / 'data' / 'steelser.db'
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 
@@ -40,9 +40,47 @@ PARAMETROS = [
     ('lead_time_aumento_max', 0.05, 'Aumento máximo permitido del lead time cotizado'),
 ]
 
+# Muestra de estudio de la tesis (3.7.2, versión del 8/11/2026): los 25 de Proyectos_muestra_25 Dep.xlsx; 13 excluidos por
+# 5 criterios: obra civil predominante (3), equipos especiales (2), COVID-19 mar-ago 2020 (3), plazo > 2x la mediana (1) y
+# registros duplicados, incompletos o inconsistentes (4). La tesis da los conteos, no la lista: confirmada = 1 cuando el
+# criterio es evidente por el proyecto; 0 = asignación propuesta (los conteos cuadran), por confirmar con las autoras.
+EXCLUSION_TESIS = {
+    1: ('Plazo mayor al doble de la mediana', 1), 19: ('Equipo especial no comparable', 1),
+    32: ('Equipo especial no comparable', 1), 13: ('Obra civil predominante', 1), 28: ('Obra civil predominante', 1),
+    35: ('Obra civil predominante', 0), 2: ('COVID-19 (mar-ago 2020)', 0), 3: ('COVID-19 (mar-ago 2020)', 0),
+    4: ('COVID-19 (mar-ago 2020)', 0), 5: ('Registro duplicado, incompleto o inconsistente', 0),
+    8: ('Registro duplicado, incompleto o inconsistente', 0), 26: ('Registro duplicado, incompleto o inconsistente', 0),
+    34: ('Registro duplicado, incompleto o inconsistente', 0),
+}
+
+# De dónde sale cada columna que no es medición directa (tabla procedencia; docs/analisis/10).
+PROCEDENCIA = [
+    ('proyecto', 'fecha_inicio, fecha_fin_plan, fecha_fin_real, dias_retraso', 'Real', 'Tabla 3 de la tesis TF1',
+     'Tesis_TF1_Steelser.docx'),
+    ('proyecto', 'toneladas', 'Estimado', 'Columna de la muestra: 22 de 25 «Estimada», 3 «Dato real»; NULL fuera de la muestra',
+     'Proyectos_muestra_25 Dep.xlsx'),
+    ('proyecto', 'presupuesto', 'Vacío', 'No disponible: la penalidad se expresa en % del presupuesto', None),
+    ('proyecto', 'causa_atraso, contratista, fechas de hitos', 'Vacío', 'Por recolectar con la empresa (docs/analisis/10 §2.3)', None),
+    ('proyecto_proceso', 'hh_ratio_vigente', 'Construido', 'toneladas × ratio(tipo, proceso), exacto: no son HH medidas',
+     'Proyectos_muestra_25 Dep.xlsx'),
+    ('proyecto_proceso', 'dias_plan, dias_real, dias_retraso_asig', 'Construido',
+     'Reparto de ±1 día por proceso que suma el retraso del proyecto', 'Proyectos_muestra_25 Dep.xlsx'),
+    ('proyecto_proceso', 'hh_real', 'Vacío', 'Objetivo del QRF: llega con el tareo', None),
+    ('ratio_vigente', 'hh_por_t', 'Construido', 'Media de hh_ratio_vigente / toneladas por tipo y proceso', 'scripts/build_db.py'),
+    ('ot_hh_real', 'hh_reales', 'Real', 'Hoja CONTROL GENERAL: HH reales de 4 OT', 'REPORTE DE AVANCE _PROYECTOS - copia.xlsx'),
+    ('pieza_avance', '*', 'Real', 'Reporte de avance por pieza (2024)', 'REPORTE DE AVANCE _PROYECTOS - copia.xlsx'),
+    ('proyecto', 'en_muestra_tesis, criterio_exclusion', 'Construido',
+     'Muestra = los 25 del Excel; criterios y conteos de la tesis 3.7.2; 5 exclusiones evidentes, 8 asignaciones propuestas (exclusion_confirmada = 0)',
+     'Tesis_Final_Cap1-4_v4_9 08-11-26.docx'),
+    ('sim_*', '*', 'Simulado', 'Mundos M1–M5 condicionados a la duración real', 'dss/simulador.py'),
+    ('gem_*', '*', 'Simulado', 'Gemelo de eventos discretos (mundo 6) calibrado a las fechas reales', 'scripts/exp6_gemelo.py'),
+]
+
 # recurso '—' de la muestra se asigna a un centro interno según el proceso
 CENTRO_INTERNO = {'Ingeniería': 'Oficina técnica', 'Compra de material': 'Compras',
                   'Despacho a obra': 'Despacho'}
+# el Excel llama igual a dos procesos («Habilitado de perfiles»): se distinguen por su máquina
+NOMBRE_CORTO_CENTRO = {'Sierra Cinta Kaltenbach': 'sierra cinta', 'Cizalladora Punzonadora Pedimax': 'cizalla-punzonadora'}
 TIPO_CENTRO = {
     'Sierra Cinta Kaltenbach': 'MAQUINA', 'Cizalladora Punzonadora Pedimax': 'MAQUINA',
     'Mesa CNC': 'MAQUINA', 'Roscadora RIDGID': 'MAQUINA', 'Contratista': 'CONTRATISTA',
@@ -105,9 +143,12 @@ def main():
         return r.recurso
     m['centro'] = m.apply(centro_de, axis=1)
 
-    for r in m.drop_duplicates('nproc').sort_values('nproc').itertuples():
+    procs = m.drop_duplicates('nproc').sort_values('nproc')
+    repetido = procs.proceso.duplicated(keep=False)
+    for r, rep in zip(procs.itertuples(), repetido):
+        nombre = f'{r.proceso} ({NOMBRE_CORTO_CENTRO.get(r.centro, r.centro)})' if rep else r.proceso
         cur.execute('INSERT INTO proceso (orden, nombre, centro_id) VALUES (?,?,?)',
-                    (int(r.nproc), r.proceso, centro_id[r.centro]))
+                    (int(r.nproc), nombre, centro_id[r.centro]))
     proceso_id = {o: i for i, o in cur.execute('SELECT id, orden FROM proceso')}
     for t in sorted(m.tipo.unique()):
         cur.execute('INSERT INTO tipo_estructura (nombre) VALUES (?)', (t,))
@@ -144,6 +185,14 @@ def main():
         if dif is not None and dif != r.ret_cal:
             print(f'  ! retraso distinto Word vs Excel en muestra {r.cod}: {dif} vs {r.ret_cal}')
     pid_de = dict(cur.execute('SELECT codigo_muestra, id FROM proyecto WHERE codigo_muestra IS NOT NULL'))
+    cur.execute("UPDATE proyecto SET motivo_exclusion = 'No figura en Proyectos_muestra_25 Dep.xlsx (sin detalle por "
+                "proceso ni toneladas); motivo de la empresa por confirmar' WHERE en_muestra = 0")
+    cur.execute('UPDATE proyecto SET en_muestra_tesis = en_muestra')
+    for n, (criterio, confirmada) in EXCLUSION_TESIS.items():
+        cur.execute('UPDATE proyecto SET criterio_exclusion = ?, exclusion_confirmada = ? WHERE n_registro = ?',
+                    (criterio, confirmada, n))
+    assert cur.execute('SELECT COUNT(*) FROM proyecto WHERE en_muestra_tesis = 0 AND n_registro IS NOT NULL AND '
+                       'criterio_exclusion IS NULL').fetchone()[0] == 0, 'excluido sin criterio'
 
     for r in m.itertuples():
         cur.execute('''INSERT INTO proyecto_proceso (proyecto_id, proceso_id, n_personas, dias_plan,
@@ -217,6 +266,7 @@ def main():
             cur.execute('INSERT INTO acu_linea (cotizacion_id, partida, costo_unit, costo_total) VALUES (?,?,?,?)',
                         (cot_id, f[11], f[10], f[12]))
 
+    cur.executemany('INSERT INTO procedencia (tabla, columna, origen, regla, fuente) VALUES (?,?,?,?,?)', PROCEDENCIA)
     con.commit()
     print('\nResumen de la BD:')
     for (t,) in cur.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall():

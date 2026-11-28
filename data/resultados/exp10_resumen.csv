@@ -1,0 +1,13 @@
+indicador,valor
+proyectos,25.0
+atrasados reales,6.0
+cobertura del fin real por P50 (ideal 0.50),0.08
+cobertura del fin real por P80 (ideal 0.80),0.92
+MAE fecha P50 del DSS (días lab.),2.56
+"sesgo fecha P50 del DSS (días lab., + = real más tarde)",2.48
+MAE fecha del cotizador (días lab.),1.44
+Brier P(atraso) del DSS,0.204
+Brier de la base (tasa histórica de atraso),0.199
+AUC P(atraso) del DSS,0.57
+P(cumplir) media en los puntuales,0.629
+P(cumplir) media en los atrasados,0.624

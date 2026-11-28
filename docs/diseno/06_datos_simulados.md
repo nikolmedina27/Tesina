@@ -89,7 +89,7 @@ El motor, con las HH simuladas, las paradas y la carga del taller de cada mundo,
 | 24 | 2026 | Qberries | 200 | +5 | 76 | 80 | 80/80/80/80 | 0.948 | 0.863 | 0.924 | 0.871 |
 | 25 | 2026 | Danper | 75 | -1 | 47 | 46 | 46/46/46/46 | 0.996 | 0.945 | 0.958 | 1.027 |
 
-## Si falta `extras/`: reconstrucción de la muestra
+## Si falta `xtra/originales_empresa/`: reconstrucción de la muestra
 
 Si una instalación carece de los Excel de la empresa (confidenciales y no incluidos en el repo), `py scripts/reconstruir_muestra.py` ofrece una reconstrucción auxiliar para probar el motor. No reemplaza los archivos fuente ni debe describirse como la procedencia de los registros históricos reales. La reconstrucción estima algunos campos de proceso y guarda respaldo antes de cambiar la BD:
 
@@ -119,7 +119,7 @@ Los lotes que terminaron una etapa y esperan la siguiente aparecen **en cola** f
 
 ```bash
 py scripts/build_db.py        # recrea la BD (borra las tablas sim_*)
-py scripts/reconstruir_muestra.py   # solo si falta extras/ y la muestra tiene datos degenerados (ver arriba)
+py scripts/reconstruir_muestra.py   # solo si falta xtra/originales_empresa/ y la muestra tiene datos degenerados (ver arriba)
 py -m dss.simulador           # genera los 5 mundos y las guarda en sim_*
 py -m dss.simulador_planta    # planta, personal, material y lotes simulados (vista 3D)
 py scripts/exp5_retrospectivo.py   # estudio retrospectivo (ver analisis/08)

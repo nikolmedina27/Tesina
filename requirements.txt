@@ -1,18 +1,26 @@
-# ETL (scripts/build_db.py, scripts/docx_a_md.py) — ya instalados
-pandas>=2.2
-openpyxl>=3.1
-pdfplumber>=0.11
+# Versiones FIJADAS (Python 3.12). Los resultados del gemelo cambiaron entre pandas 2 y 3
+# (docs/analisis/09_resultados_gemelo.md): no subir versiones sin volver a correr los experimentos.
+# Entorno de referencia: Windows 10, Python 3.12.10 (8/11/2026).
 
-# Modelo, simulación e interfaz (fases 2-4)
-numpy>=1.26
-scipy>=1.13
-scikit-learn>=1.5
-quantile-forest>=1.3
-streamlit>=1.38
-plotly>=5.22
-pytest>=8.0
+# ETL (scripts/build_db.py, scripts/docx_a_md.py)
+pandas==3.0.6
+openpyxl==3.1.5
+pdfplumber==0.11.10
+
+# Modelo y simulación
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+quantile-forest==1.4.2
+joblib==1.6.0
+
+# Interfaz y pruebas
+streamlit==1.65.0
+plotly==7.1.0
+pytest==9.1.1
 
 # Plataforma web SteelPlan
-fastapi>=0.115
-uvicorn[standard]>=0.30
-itsdangerous>=2.2
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+itsdangerous==2.2.0
+python-multipart==0.0.32

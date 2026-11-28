@@ -23,7 +23,7 @@ Un sistema de apoyo a la decisión (DSS) que, en vez de una fecha única, entreg
 | C1 | Estandarización de datos | Formato único de registro (tareo, fechas, paradas, servicios externos) | `plataforma/formato.py`, `plataforma/importador.py` |
 | C2 | Predicción de horas | Quantile Regression Forest sobre φ = HH real / HH del ratio, con calibración conformal | `dss/c2_modelo.py` |
 | C3 | Programación y Monte Carlo | Motor de capacidad finita día a día (13 procesos, 4 máquinas, contratistas) × 1 000 réplicas → fecha para un nivel de confianza α | `dss/crp_engine.py`, `dss/c3_montecarlo.py` |
-| C4 | Lazo cerrado | Reentrenar si el modelo se desvía | pendiente (`dss/c4_lazo.py`) |
+| C4 | Lazo cerrado | Reentrenar si el modelo se desvía (Md, PICP) | `dss/c4_lazo.py`, `plataforma/c4.py` |
 
 El DSS se usa desde **SteelPlan**, una aplicación web (FastAPI + página de una sola vista) con cotizador, Gantt, tareo, paradas de máquina, tareas, importación del formato único en Excel, curva S y reporte semanal. La vista **Planta 3D** es un gemelo digital de la planta: simula eventos discretos hora a hora y sirve de banco de pruebas para comparar políticas sobre una base histórica real de proyectos y fechas (2019–2026). Las variables de proceso y los contrafactuales generados por el gemelo son simulados y calibrados a esos resultados históricos.
 
@@ -36,15 +36,18 @@ El DSS se usa desde **SteelPlan**, una aplicación web (FastAPI + página de una
 ## Estructura del repositorio
 
 ```
-dss/            motor CRP, modelo de φ (C2), Monte Carlo (C3), what-if, gemelo de eventos discretos (dss/gemelo/), estudios retrospectivos, simuladores de datos
-plataforma/     SteelPlan: servidor FastAPI, BD operativa, importador, interfaz web (web/)
-app/            cotizador Streamlit (prototipo anterior, para análisis)
+AGENTS.md       instrucciones para agentes de IA (Claude Code, Codex, Cursor…); CLAUDE.md la importa
+dss/            núcleo del DSS: motor CRP, QRF (C2), Monte Carlo (C3), lazo C4, what-if, programador,
+                simuladores de datos (M1–M5) y gemelo de eventos discretos (dss/gemelo/, M6)
+plataforma/     SteelPlan: servidor FastAPI, BD operativa, importador, mantenimiento, programación, tableros, web/
 scripts/        construcción de la BD, experimentos 1-6, generadores del Excel, utilidades
 sql/            esquema de la BD histórica (fuente de verdad)
-tests/          50 pruebas (pytest)
-data/           resultados de los experimentos (CSV); las BD se generan localmente
+tests/          72 pruebas (pytest)
+data/           BD locales (no versionadas) y resultados/ con los CSV de los experimentos
+docs/           tesis en Markdown, análisis, diseño, plan, referencia y guías (índice en docs/README.md)
 lanzador/       accesos directos de SteelPlan (Windows y Linux)
-docs/           tesis en Markdown, análisis, diseño, plan y guías (índice en docs/README.md)
+app/            cotizador Streamlit (prototipo anterior, legado)
+xtra/           originales de la empresa y Excel generados (fuera de git); ver xtra/LEEME.md
 ```
 
 ## Cómo empezar
@@ -56,10 +59,10 @@ git clone https://github.com/nikolmedina27/Tesina.git
 cd Tesina
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-python -m pytest tests -q                              # debe dar 50 passed (algunas se omiten si falta la BD)
+python -m pytest tests -q                              # debe dar 72 passed (algunas se omiten si falta la BD)
 ```
 
-Para construir la base de datos y abrir la plataforma hacen falta los archivos de la empresa en `extras/`, que **no están en el repositorio** (son confidenciales). Pídelos a las autoras y luego:
+Para construir la base de datos y abrir la plataforma hacen falta los archivos de la empresa en `xtra/originales_empresa/`, que **no están en el repositorio** (son confidenciales). Pídelos a las autoras y luego:
 
 ```bash
 python scripts/build_db.py                             # crea data/steelser.db
@@ -77,19 +80,19 @@ Empieza por [docs/README.md](docs/README.md). Lo más útil para entrar al proye
 
 | Si quieres… | Lee |
 |---|---|
-| Entender los datos y sus límites | [docs/analisis/02_diagnostico_calidad_datos.md](docs/analisis/02_diagnostico_calidad_datos.md) |
+| Entender los datos y sus límites | [docs/analisis/10_bd_historica_y_retrospectivo.md](docs/analisis/10_bd_historica_y_retrospectivo.md) y [02_diagnostico_calidad_datos.md](docs/analisis/02_diagnostico_calidad_datos.md) |
 | Entender el diseño del DSS | [docs/diseno/01_arquitectura_dss.md](docs/diseno/01_arquitectura_dss.md) y [04_modelo_matematico.md](docs/diseno/04_modelo_matematico.md) |
 | Conocer la plataforma | [docs/diseno/07_plataforma_web.md](docs/diseno/07_plataforma_web.md) |
-| Ver los resultados | [docs/analisis/04_resultados_banco_pruebas.md](docs/analisis/04_resultados_banco_pruebas.md) |
+| Ver los resultados | [docs/analisis/09_resultados_gemelo.md](docs/analisis/09_resultados_gemelo.md) (principal) y [04_resultados_banco_pruebas.md](docs/analisis/04_resultados_banco_pruebas.md) |
 | Saber qué falta | [docs/plan/02_hoja_de_ruta.md](docs/plan/02_hoja_de_ruta.md) |
 
-`CLAUDE.md` es el contexto que usa el asistente de IA (Claude Code) al trabajar en el repositorio; no hace falta leerlo para colaborar.
+`AGENTS.md` es el contexto para asistentes de IA (`CLAUDE.md` lo importa para Claude Code). Resume qué datos son reales, el mapa del código y las reglas; también sirve como resumen técnico para personas.
 
 ## Reglas para colaborar
 
 - Trabajamos en **español** (documentación, comentarios, nombres de tablas y columnas).
-- Este repo es **solo código y Markdown**: no se suben Word, Excel ni PDF.
-- **Nunca** subir `extras/`, bases de datos (`*.db`), credenciales ni datos de Steelser. Hay declaración jurada de confidencialidad.
+- Este repo es **solo código y Markdown**: los documentos de la tesis viven fuera; lo que el código lee y no se versiona va en `xtra/`.
+- **Nunca** subir `xtra/originales_empresa/`, bases de datos (`*.db`), credenciales ni datos de Steelser. Hay declaración jurada de confidencialidad.
 - Los resultados con datos simulados siempre se declaran como simulados.
 - Toda cifra de la tesis o del paper debe poder recalcularse con un script desde la BD.
 - Validación siempre agrupada por proyecto (leave-one-project-out) y con semilla fija.

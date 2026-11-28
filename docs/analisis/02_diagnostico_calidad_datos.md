@@ -64,7 +64,7 @@ Un revisor preguntará por qué los criterios de exclusión eliminan justo los p
 | 12 | Cap. I | Se definen indicadores Io y QLT pero no tienen línea base medida |
 | 13 | Revisión de literatura, Hajj Chehade et al. (2024) | Dice que logran estimaciones precisas "incluso en familias con tan solo 78 registros". El paper dice que con 78, 87 o 6 filas **no se puede construir un modelo**; agrupan familias (3 modelos para 7). Verificado contra el PDF ([analisis/05 §6](05_literatura_papers.md)) |
 | 14 | Revisión de literatura, Rokoss et al. (2024) | Dice "reducción de casi 50 % frente a la estimación tradicional del área de planificación". En su Tabla 6 el área de planificación (RMSE 5.87) supera al modelo sin sus tiempos planificados (7.73); el ~50 % es contra el promedio histórico (12.15) |
-| 15 | Tabla 2 | Faltan en `papers/` Canedo Rosa et al. (2025) y Barros et al. (2023); Zhang et al. (2024) no está en la tabla ni tiene DOI |
+| 15 | Tabla 2 | Faltan en `Articulos Tesis/` (fuera del repo) Canedo Rosa et al. (2025) y Barros et al. (2023); Zhang et al. (2024) no está en la tabla ni tiene DOI |
 
 ## 5. Qué sí es sólido
 
