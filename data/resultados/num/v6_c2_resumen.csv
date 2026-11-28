@@ -1,0 +1,36 @@
+mundo,metodo,mae_hh,ape_proyecto,mae_logphi,cobertura,ancho,pinball
+M1 ratio casi correcto,Empírico,12.1171,3.9026,0.0563,0.7118,0.1517,0.0181
+M1 ratio casi correcto,GBM cuantílico,12.0301,4.033,0.0574,0.6429,0.1324,0.0187
+M1 ratio casi correcto,QRF,11.8489,3.9972,0.0562,0.7521,0.1642,0.0178
+M1 ratio casi correcto,QRF + conformal,11.8489,3.9972,0.0562,0.8218,0.1922,0.0178
+M1 ratio casi correcto,RF puntual,11.6793,3.9176,0.0555,,,
+M1 ratio casi correcto,Ratio vigente,11.8852,3.7563,0.0535,,,
+M1 ratio casi correcto,Regresión lineal,19.2017,8.7427,0.0954,,,
+M2 sesgo sistemático,Empírico,25.1241,8.9859,0.1272,0.6749,0.3124,0.0412
+M2 sesgo sistemático,GBM cuantílico,24.3797,8.9657,0.1247,0.6083,0.2615,0.0415
+M2 sesgo sistemático,QRF,24.5291,9.1493,0.1247,0.7362,0.3443,0.0399
+M2 sesgo sistemático,QRF + conformal,24.5291,9.1493,0.1247,0.8071,0.4074,0.0398
+M2 sesgo sistemático,RF puntual,24.1465,8.8421,0.1224,,,
+M2 sesgo sistemático,Ratio vigente,24.8409,8.5518,0.1248,,,
+M2 sesgo sistemático,Regresión lineal,34.3123,14.8337,0.1883,,,
+M3 no lineal y colas pesadas,Empírico,24.3075,8.4611,0.1192,0.6902,0.2982,0.0392
+M3 no lineal y colas pesadas,GBM cuantílico,24.0261,8.8493,0.1164,0.585,0.2299,0.0393
+M3 no lineal y colas pesadas,QRF,24.3483,8.8705,0.1169,0.7346,0.3171,0.0376
+M3 no lineal y colas pesadas,QRF + conformal,24.3483,8.8705,0.1169,0.8285,0.3953,0.0377
+M3 no lineal y colas pesadas,RF puntual,23.7924,8.5364,0.1143,,,
+M3 no lineal y colas pesadas,Ratio vigente,24.2796,8.0893,0.1167,,,
+M3 no lineal y colas pesadas,Regresión lineal,417.6102,268.0927,0.2129,,,
+M4 deriva del taller,Empírico,26.7071,9.3141,0.1297,0.6913,0.3217,0.0419
+M4 deriva del taller,GBM cuantílico,26.0601,9.2545,0.1218,0.6282,0.2678,0.0407
+M4 deriva del taller,QRF,26.938,9.7066,0.1229,0.747,0.3467,0.0395
+M4 deriva del taller,QRF + conformal,26.938,9.7066,0.1229,0.8157,0.4132,0.0395
+M4 deriva del taller,RF puntual,26.6367,9.6061,0.122,,,
+M4 deriva del taller,Ratio vigente,26.9704,8.9294,0.1323,,,
+M4 deriva del taller,Regresión lineal,44.8068,19.7937,0.2162,,,
+M5 disponibilidad baja,Empírico,24.3604,9.1081,0.128,0.6558,0.292,0.0414
+M5 disponibilidad baja,GBM cuantílico,23.721,9.1806,0.126,0.5856,0.246,0.0417
+M5 disponibilidad baja,QRF,23.7954,9.1708,0.1246,0.7202,0.3228,0.0396
+M5 disponibilidad baja,QRF + conformal,23.7954,9.1708,0.1246,0.7956,0.3833,0.0394
+M5 disponibilidad baja,RF puntual,23.474,9.0444,0.1232,,,
+M5 disponibilidad baja,Ratio vigente,24.8912,9.0087,0.1315,,,
+M5 disponibilidad baja,Regresión lineal,33.4958,15.7568,0.1875,,,

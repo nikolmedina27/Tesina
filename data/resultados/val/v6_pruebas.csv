@@ -1,0 +1,85 @@
+escenario,metrica,referencia,contra,n,diferencia,ic_inf,ic_sup,mediana,minimo,maximo,shapiro_p,prueba,p,efecto,tipo_efecto,p_holm,veredicto
+E1 típico,a_tiempo,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-1.92,-6.16,1.84,0.0,-38.0,24.0,2e-05,Wilcoxon,0.42839,-0.2381,correlación biserial de rangos,1.0,empata
+E1 típico,a_tiempo,SteelPlan ajustado,Cotizador,25,15.84,10.638,21.68,12.0,0.0,58.0,0.00469,Wilcoxon,3e-05,1.0,correlación biserial de rangos,0.00019,gana
+E1 típico,a_tiempo,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,3.12,-6.08,12.64,0.0,-58.0,58.0,0.09321,t pareada,0.53059,0.12726,d de Cohen (dz),1.0,empata
+E1 típico,a_tiempo,SteelPlan ajustado,Sin QRF ajustado,25,0.0,-2.48,2.0,0.0,-22.0,10.0,0.0,Wilcoxon,0.62109,0.2,correlación biserial de rangos,1.0,empata
+E1 típico,a_tiempo,SteelPlan ajustado,Sin QRF α=0.80,25,0.0,-2.48,2.0,0.0,-22.0,10.0,0.0,Wilcoxon,0.62109,0.2,correlación biserial de rangos,1.0,empata
+E1 típico,a_tiempo,SteelPlan ajustado,SteelPlan α*,25,-8.56,-13.36,-4.4,-6.0,-42.0,0.0,2e-05,Wilcoxon,0.00019,-1.0,correlación biserial de rangos,0.00112,pierde
+E1 típico,a_tiempo,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E1 típico,extra,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-0.94993,-3.0116,1.2617,-1.51515,-10.90909,12.5,0.04959,Wilcoxon,0.24284,-0.2987,correlación biserial de rangos,1.0,empata
+E1 típico,extra,SteelPlan ajustado,Cotizador,25,9.74603,7.73419,11.93156,9.33333,1.81818,22.22222,0.00781,Wilcoxon,1e-05,1.0,correlación biserial de rangos,7e-05,pierde
+E1 típico,extra,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-9.96089,-22.55608,1.25435,0.0,-95.45455,22.22222,0.0029,Wilcoxon,0.28967,-0.25333,correlación biserial de rangos,1.0,empata
+E1 típico,extra,SteelPlan ajustado,Sin QRF ajustado,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E1 típico,extra,SteelPlan ajustado,Sin QRF α=0.80,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E1 típico,extra,SteelPlan ajustado,SteelPlan α*,25,-10.11425,-11.36218,-9.02012,-9.67742,-19.23077,-6.0241,0.03195,Wilcoxon,0.0,-1.0,correlación biserial de rangos,0.0,gana
+E1 típico,extra,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E1 típico,penalidad,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,0.22,-0.05764,0.53442,0.0,-1.6,2.54,5e-05,Wilcoxon,0.07982,0.48366,correlación biserial de rangos,0.39908,empata
+E1 típico,penalidad,SteelPlan ajustado,Cotizador,25,-1.3248,-1.9728,-0.7816,-0.86,-5.62,0.0,3e-05,Wilcoxon,0.0,-1.0,correlación biserial de rangos,0.0,gana
+E1 típico,penalidad,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-0.5368,-1.7417,0.41844,0.0,-11.14,3.98,4e-05,Wilcoxon,0.43301,-0.2,correlación biserial de rangos,1.0,empata
+E1 típico,penalidad,SteelPlan ajustado,Sin QRF ajustado,25,0.0144,-0.12322,0.1656,0.0,-0.96,1.08,2e-05,Wilcoxon,0.67261,-0.14286,correlación biserial de rangos,1.0,empata
+E1 típico,penalidad,SteelPlan ajustado,Sin QRF α=0.80,25,0.0144,-0.12322,0.1656,0.0,-0.96,1.08,2e-05,Wilcoxon,0.67261,-0.14286,correlación biserial de rangos,1.0,empata
+E1 típico,penalidad,SteelPlan ajustado,SteelPlan α*,25,0.6888,0.3912,1.01842,0.32,0.0,2.88,0.00034,Wilcoxon,0.0,1.0,correlación biserial de rangos,2e-05,pierde
+E1 típico,penalidad,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-1.04,-4.0,2.002,0.0,-22.0,22.0,0.00236,Wilcoxon,0.37655,-0.25833,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,Cotizador,25,18.32,12.56,24.48,12.0,0.0,56.0,0.02074,Wilcoxon,3e-05,1.0,correlación biserial de rangos,0.00018,gana
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,3.76,-6.24,14.32,0.0,-62.0,62.0,0.204,t pareada,0.49267,0.13934,d de Cohen (dz),1.0,empata
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,Sin QRF ajustado,25,0.48,-1.04,2.16,0.0,-8.0,10.0,0.00176,Wilcoxon,0.62695,0.18182,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,Sin QRF α=0.80,25,0.48,-1.04,2.16,0.0,-8.0,10.0,0.00176,Wilcoxon,0.62695,0.18182,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,SteelPlan α*,25,-9.12,-13.36,-5.36,-6.0,-40.0,0.0,0.00034,Wilcoxon,0.00029,-1.0,correlación biserial de rangos,0.00171,pierde
+E2 carga 105 %,a_tiempo,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E2 carga 105 %,extra,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-0.94993,-3.0116,1.2617,-1.51515,-10.90909,12.5,0.04959,Wilcoxon,0.24284,-0.2987,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,extra,SteelPlan ajustado,Cotizador,25,9.74603,7.73419,11.93156,9.33333,1.81818,22.22222,0.00781,Wilcoxon,1e-05,1.0,correlación biserial de rangos,7e-05,pierde
+E2 carga 105 %,extra,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-9.96089,-22.55608,1.25435,0.0,-95.45455,22.22222,0.0029,Wilcoxon,0.28967,-0.25333,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,extra,SteelPlan ajustado,Sin QRF ajustado,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E2 carga 105 %,extra,SteelPlan ajustado,Sin QRF α=0.80,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E2 carga 105 %,extra,SteelPlan ajustado,SteelPlan α*,25,-10.11425,-11.36218,-9.02012,-9.67742,-19.23077,-6.0241,0.03195,Wilcoxon,0.0,-1.0,correlación biserial de rangos,0.0,gana
+E2 carga 105 %,extra,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E2 carga 105 %,penalidad,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,0.2384,-0.08482,0.60242,0.04,-1.92,2.98,0.00011,Wilcoxon,0.14291,0.38095,correlación biserial de rangos,0.71453,empata
+E2 carga 105 %,penalidad,SteelPlan ajustado,Cotizador,25,-1.5808,-2.27682,-0.9759,-1.18,-6.32,0.14,0.00031,Wilcoxon,3e-05,-0.99275,correlación biserial de rangos,0.00019,gana
+E2 carga 105 %,penalidad,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-0.6136,-2.0625,0.55444,0.0,-13.02,6.08,0.00014,Wilcoxon,0.43191,-0.20346,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,penalidad,SteelPlan ajustado,Sin QRF ajustado,25,0.032,-0.12244,0.1984,0.0,-1.04,1.2,0.0003,Wilcoxon,0.93408,0.03333,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,penalidad,SteelPlan ajustado,Sin QRF α=0.80,25,0.032,-0.12244,0.1984,0.0,-1.04,1.2,0.0003,Wilcoxon,0.93408,0.03333,correlación biserial de rangos,1.0,empata
+E2 carga 105 %,penalidad,SteelPlan ajustado,SteelPlan α*,25,0.8208,0.4656,1.2128,0.34,0.0,3.74,0.00032,Wilcoxon,0.0,1.0,correlación biserial de rangos,1e-05,pierde
+E2 carga 105 %,penalidad,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-0.96,-5.36,3.52,0.0,-38.0,34.0,9e-05,Wilcoxon,0.3911,-0.23529,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,Cotizador,25,18.16,12.64,23.76,20.0,-6.0,58.0,0.31949,t pareada,0.0,1.23476,d de Cohen (dz),2e-05,gana
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,2.88,-9.04,14.242,0.0,-86.0,58.0,0.18781,t pareada,0.64463,0.09342,d de Cohen (dz),1.0,empata
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,Sin QRF ajustado,25,-0.32,-2.08,1.2,0.0,-14.0,6.0,0.00154,Wilcoxon,0.97119,-0.02198,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,Sin QRF α=0.80,25,-0.32,-2.08,1.2,0.0,-14.0,6.0,0.00154,Wilcoxon,0.97119,-0.02198,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,SteelPlan α*,25,-11.92,-17.28,-7.2,-10.0,-42.0,0.0,0.00013,Wilcoxon,6e-05,-1.0,correlación biserial de rangos,0.00034,pierde
+E3 disponibilidad 70 %,a_tiempo,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-0.94993,-3.0116,1.2617,-1.51515,-10.90909,12.5,0.04959,Wilcoxon,0.24284,-0.2987,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,Cotizador,25,9.74603,7.73419,11.93156,9.33333,1.81818,22.22222,0.00781,Wilcoxon,1e-05,1.0,correlación biserial de rangos,7e-05,pierde
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-9.96089,-22.55608,1.25435,0.0,-95.45455,22.22222,0.0029,Wilcoxon,0.28967,-0.25333,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,Sin QRF ajustado,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,Sin QRF α=0.80,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,SteelPlan α*,25,-10.11425,-11.36218,-9.02012,-9.67742,-19.23077,-6.0241,0.03195,Wilcoxon,0.0,-1.0,correlación biserial de rangos,0.0,gana
+E3 disponibilidad 70 %,extra,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,0.2592,-0.17362,0.75284,0.0,-2.48,4.44,6e-05,Wilcoxon,0.25974,0.29474,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,Cotizador,25,-1.928,-2.74886,-1.20238,-1.32,-7.78,0.14,0.00099,Wilcoxon,0.0,-0.99275,correlación biserial de rangos,0.0,gana
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-0.5864,-2.10962,0.75444,0.0,-12.24,7.68,0.00383,Wilcoxon,0.43191,-0.20346,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,Sin QRF ajustado,25,0.0368,-0.16082,0.25842,0.0,-1.36,1.68,5e-05,Wilcoxon,1.0,0.0,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,Sin QRF α=0.80,25,0.0368,-0.16082,0.25842,0.0,-1.36,1.68,5e-05,Wilcoxon,1.0,0.0,correlación biserial de rangos,1.0,empata
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,SteelPlan α*,25,1.0496,0.58078,1.57124,0.48,0.0,5.0,0.0001,Wilcoxon,0.0,1.0,correlación biserial de rangos,0.0,pierde
+E3 disponibilidad 70 %,penalidad,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,0.08,-2.48,3.76,0.0,-8.0,36.0,0.0,Wilcoxon,0.14139,-0.41176,correlación biserial de rangos,0.70695,empata
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,Cotizador,25,8.96,5.36,13.76,6.0,0.0,54.0,0.0,Wilcoxon,2e-05,1.0,correlación biserial de rangos,0.0001,gana
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-6.32,-17.36,3.12,2.0,-84.0,32.0,5e-05,Wilcoxon,0.89644,-0.03162,correlación biserial de rangos,1.0,empata
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,Sin QRF ajustado,25,-0.24,-0.88,0.4,0.0,-4.0,4.0,2e-05,Wilcoxon,0.5625,-0.32143,correlación biserial de rangos,1.0,empata
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,Sin QRF α=0.80,25,-0.24,-0.88,0.4,0.0,-4.0,4.0,2e-05,Wilcoxon,0.5625,-0.32143,correlación biserial de rangos,1.0,empata
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,SteelPlan α*,25,-6.48,-8.08,-4.96,-6.0,-16.0,0.0,0.27756,t pareada,0.0,-1.59882,d de Cohen (dz),0.0,pierde
+E4 proveedores y deriva,a_tiempo,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E4 proveedores y deriva,extra,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,-0.94993,-3.0116,1.2617,-1.51515,-10.90909,12.5,0.04959,Wilcoxon,0.24284,-0.2987,correlación biserial de rangos,1.0,empata
+E4 proveedores y deriva,extra,SteelPlan ajustado,Cotizador,25,9.74603,7.73419,11.93156,9.33333,1.81818,22.22222,0.00781,Wilcoxon,1e-05,1.0,correlación biserial de rangos,7e-05,pierde
+E4 proveedores y deriva,extra,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,-9.96089,-22.55608,1.25435,0.0,-95.45455,22.22222,0.0029,Wilcoxon,0.28967,-0.25333,correlación biserial de rangos,1.0,empata
+E4 proveedores y deriva,extra,SteelPlan ajustado,Sin QRF ajustado,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E4 proveedores y deriva,extra,SteelPlan ajustado,Sin QRF α=0.80,25,0.34764,-0.37634,1.10664,0.0,-3.0303,4.83871,0.07246,t pareada,0.37614,0.18036,d de Cohen (dz),1.0,empata
+E4 proveedores y deriva,extra,SteelPlan ajustado,SteelPlan α*,25,-10.11425,-11.36218,-9.02012,-9.67742,-19.23077,-6.0241,0.03195,Wilcoxon,0.0,-1.0,correlación biserial de rangos,0.0,gana
+E4 proveedores y deriva,extra,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,Colchón fijo (L1) ajustado,25,0.1104,-0.94246,1.07528,0.4,-6.02,4.68,0.06914,t pareada,0.8386,0.04118,d de Cohen (dz),1.0,empata
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,Cotizador,25,-5.2928,-6.52724,-4.07438,-5.54,-12.74,-0.4,0.29799,t pareada,0.0,-1.64831,d de Cohen (dz),0.0,gana
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,Promedio histórico (L2) ajustado,25,3.5944,-1.87552,10.16972,-1.1,-13.72,50.48,0.00056,Wilcoxon,0.63732,0.11,correlación biserial de rangos,1.0,empata
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,Sin QRF ajustado,25,-0.0144,-0.41766,0.39202,0.0,-1.96,2.0,0.07746,t pareada,0.94605,-0.01368,d de Cohen (dz),1.0,empata
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,Sin QRF α=0.80,25,-0.0144,-0.41766,0.39202,0.0,-1.96,2.0,0.07746,t pareada,0.94605,-0.01368,d de Cohen (dz),1.0,empata
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,SteelPlan α*,25,4.8,3.8904,5.68086,5.48,0.34,8.98,0.36178,t pareada,0.0,2.0797,d de Cohen (dz),0.0,pierde
+E4 proveedores y deriva,penalidad,SteelPlan ajustado,SteelPlan α=0.80,25,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata

@@ -1,0 +1,13 @@
+vista,costo_pct_dia,base,beneficio,ic_inf,ic_sup
+Vista 1: fecha SteelPlan frente al fin real,0.0,False,1.12,0.36,2.08
+Vista 1: fecha SteelPlan frente al fin real,0.04,False,0.866,0.091,1.821
+Vista 1: fecha SteelPlan frente al fin real,0.08,True,0.611,-0.163,1.571
+Vista 1: fecha SteelPlan frente al fin real,0.16,False,0.102,-0.682,1.064
+Vista 1: fecha SteelPlan frente al fin real,0.3,False,-0.788,-1.632,0.184
+Vista 1: fecha SteelPlan frente al fin real,0.5,False,-2.06,-3.06,-1.0
+Vista 2: gemelo E1,0.0,False,1.325,0.782,1.973
+Vista 2: gemelo E1,0.04,False,1.07,0.546,1.697
+Vista 2: gemelo E1,0.08,True,0.816,0.304,1.43
+Vista 2: gemelo E1,0.16,False,0.307,-0.205,0.899
+Vista 2: gemelo E1,0.3,False,-0.583,-1.165,0.007
+Vista 2: gemelo E1,0.5,False,-1.855,-2.634,-1.17

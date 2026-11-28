@@ -1,0 +1,9 @@
+criterio,valor,cumple
+OTD de SteelPlan en E1 >= 85 %,85.04,True
+Mejora frente al cotizador en E1 (p Holm < 0.05),0.0001852936299829765,True
+Plazo adicional en E1 <= 5 %,9.746026233424175,False
+Tiempo máximo por cotización <= 300 s,3.14,True
+Diferencia de OTD gemelo-real <= 10 puntos,6.799999999999997,True
+Semiancho IC 95 % del OTD entre réplicas <= 5 puntos (todas),2.981146252303452,True
+Robustez: SteelPlan - cotizador > 0 en E2 carga 105 %,18.319999999999993,True
+Robustez: SteelPlan - cotizador > 0 en E3 disponibilidad 70 %,18.159999999999997,True

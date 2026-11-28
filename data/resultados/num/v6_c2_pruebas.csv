@@ -1,0 +1,46 @@
+mundo,metrica,referencia,contra,n,diferencia,ic_inf,ic_sup,mediana,minimo,maximo,shapiro_p,prueba,p,efecto,tipo_efecto,p_holm,veredicto
+M1 ratio casi correcto,mae_hh,QRF + conformal,Empírico,18,-0.26819,-0.82828,0.28711,-0.21616,-2.7452,2.33,0.99313,t pareada,0.36685,-0.21852,d de Cohen (dz),0.85119,empata
+M1 ratio casi correcto,mae_hh,QRF + conformal,GBM cuantílico,18,-0.18121,-0.39545,0.01302,-0.09661,-1.38868,0.51559,0.2142,t pareada,0.11081,-0.39649,d de Cohen (dz),0.44326,empata
+M1 ratio casi correcto,mae_hh,QRF + conformal,QRF,18,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+M1 ratio casi correcto,mae_hh,QRF + conformal,RF puntual,18,0.16964,0.05715,0.30093,0.12956,-0.14529,0.89382,0.06442,t pareada,0.01577,0.63204,d de Cohen (dz),0.07886,empata
+M1 ratio casi correcto,mae_hh,QRF + conformal,Ratio vigente,18,-0.03626,-1.02584,0.7739,0.53842,-5.6035,2.55123,0.00064,Wilcoxon,0.28373,0.29825,correlación biserial de rangos,0.85119,empata
+M1 ratio casi correcto,mae_hh,QRF + conformal,Regresión lineal,18,-7.35281,-11.06496,-3.87388,-3.74417,-20.90316,0.84208,0.00687,Wilcoxon,0.00053,-0.85965,correlación biserial de rangos,0.0032,gana
+M1 ratio casi correcto,pinball,QRF + conformal,Empírico,18,-0.00027,-0.00083,0.00035,-0.00054,-0.00242,0.00306,0.44358,t pareada,0.39045,-0.20772,d de Cohen (dz),0.78089,empata
+M1 ratio casi correcto,pinball,QRF + conformal,GBM cuantílico,18,-0.00089,-0.00113,-0.00066,-0.00091,-0.00178,9e-05,0.93684,t pareada,0.0,-1.69687,d de Cohen (dz),0.0,gana
+M1 ratio casi correcto,pinball,QRF + conformal,QRF,18,1e-05,-8e-05,0.0001,2e-05,-0.00053,0.00044,0.22713,t pareada,0.80713,0.05845,d de Cohen (dz),0.80713,empata
+M2 sesgo sistemático,mae_hh,QRF + conformal,Empírico,18,-0.59501,-3.48346,2.18995,-0.0135,-16.774,14.62707,0.00569,Wilcoxon,0.96612,0.01754,correlación biserial de rangos,1.0,empata
+M2 sesgo sistemático,mae_hh,QRF + conformal,GBM cuantílico,18,0.14937,-0.4188,0.66013,0.38341,-2.90848,1.86357,0.13721,t pareada,0.60373,0.12466,d de Cohen (dz),1.0,empata
+M2 sesgo sistemático,mae_hh,QRF + conformal,QRF,18,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+M2 sesgo sistemático,mae_hh,QRF + conformal,RF puntual,18,0.38255,0.20794,0.57026,0.3901,-0.38823,1.36072,0.84517,t pareada,0.0008,0.95904,d de Cohen (dz),0.00479,pierde
+M2 sesgo sistemático,mae_hh,QRF + conformal,Ratio vigente,18,-0.31186,-3.55841,2.70523,0.95097,-18.10939,13.92694,0.06771,t pareada,0.85,-0.04526,d de Cohen (dz),1.0,empata
+M2 sesgo sistemático,mae_hh,QRF + conformal,Regresión lineal,18,-9.78319,-15.45769,-4.40473,-5.77886,-39.04221,6.96033,0.26128,t pareada,0.00388,-0.78718,d de Cohen (dz),0.01941,gana
+M2 sesgo sistemático,pinball,QRF + conformal,Empírico,18,-0.00138,-0.00585,0.00355,-0.00112,-0.02527,0.03039,0.00115,Wilcoxon,0.21214,-0.34503,correlación biserial de rangos,0.42429,empata
+M2 sesgo sistemático,pinball,QRF + conformal,GBM cuantílico,18,-0.0017,-0.00282,-0.00069,-0.00123,-0.0072,0.00224,0.3523,t pareada,0.00805,-0.70721,d de Cohen (dz),0.02414,gana
+M2 sesgo sistemático,pinball,QRF + conformal,QRF,18,-5e-05,-0.00064,0.00046,0.00042,-0.00321,0.00139,0.00719,Wilcoxon,0.55087,0.16959,correlación biserial de rangos,0.55087,empata
+M3 no lineal y colas pesadas,mae_hh,QRF + conformal,Empírico,18,0.04083,-2.78321,2.34375,0.32,-18.2866,9.06964,0.0026,Wilcoxon,0.52261,0.18129,correlación biserial de rangos,1.0,empata
+M3 no lineal y colas pesadas,mae_hh,QRF + conformal,GBM cuantílico,18,0.32221,-0.18112,0.79693,0.65016,-1.74036,1.61429,0.07316,t pareada,0.22745,0.29514,d de Cohen (dz),0.90982,empata
+M3 no lineal y colas pesadas,mae_hh,QRF + conformal,QRF,18,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+M3 no lineal y colas pesadas,mae_hh,QRF + conformal,RF puntual,18,0.55592,0.24383,0.95659,0.41352,-0.34668,3.3216,0.00026,Wilcoxon,0.00084,0.83626,correlación biserial de rangos,0.00504,pierde
+M3 no lineal y colas pesadas,mae_hh,QRF + conformal,Ratio vigente,18,0.06869,-2.74208,2.40766,1.0735,-17.70525,8.60368,0.01276,Wilcoxon,0.46829,0.20468,correlación biserial de rangos,1.0,empata
+M3 no lineal y colas pesadas,mae_hh,QRF + conformal,Regresión lineal,18,-393.2619,-956.5589,-8.46612,-7.32031,-3687.27439,3.666,0.0,Wilcoxon,0.00105,-0.82456,correlación biserial de rangos,0.00523,gana
+M3 no lineal y colas pesadas,pinball,QRF + conformal,Empírico,18,-0.00146,-0.00574,0.00282,0.00034,-0.02456,0.02372,0.02402,Wilcoxon,0.63969,-0.1345,correlación biserial de rangos,0.78548,empata
+M3 no lineal y colas pesadas,pinball,QRF + conformal,GBM cuantílico,18,-0.00156,-0.0027,-0.00053,-0.00101,-0.00651,0.0024,0.26544,t pareada,0.01229,-0.66012,d de Cohen (dz),0.03687,gana
+M3 no lineal y colas pesadas,pinball,QRF + conformal,QRF,18,7e-05,-0.0005,0.00058,0.00035,-0.00233,0.00212,0.02288,Wilcoxon,0.39274,0.23977,correlación biserial de rangos,0.78548,empata
+M4 deriva del taller,mae_hh,QRF + conformal,Empírico,18,0.23099,-1.80816,2.31369,-0.76695,-7.84691,10.05932,0.38006,t pareada,0.83264,0.05058,d de Cohen (dz),1.0,empata
+M4 deriva del taller,mae_hh,QRF + conformal,GBM cuantílico,18,0.87794,0.10151,1.71622,0.29645,-1.23811,4.1033,0.03948,Wilcoxon,0.16735,0.38012,correlación biserial de rangos,0.6694,empata
+M4 deriva del taller,mae_hh,QRF + conformal,QRF,18,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+M4 deriva del taller,mae_hh,QRF + conformal,RF puntual,18,0.30133,0.04666,0.54497,0.27393,-0.68953,1.07517,0.27821,t pareada,0.03266,0.5482,d de Cohen (dz),0.16328,empata
+M4 deriva del taller,mae_hh,QRF + conformal,Ratio vigente,18,-0.03234,-2.02756,1.89378,0.75407,-9.12021,7.65676,0.7616,t pareada,0.9754,-0.00738,d de Cohen (dz),1.0,empata
+M4 deriva del taller,mae_hh,QRF + conformal,Regresión lineal,18,-17.86874,-26.50516,-9.47736,-15.98772,-57.37674,10.34507,0.22528,t pareada,0.00118,-0.9165,d de Cohen (dz),0.00709,gana
+M4 deriva del taller,pinball,QRF + conformal,Empírico,18,-0.00238,-0.0064,0.00175,-0.00135,-0.0188,0.02044,0.27314,t pareada,0.2804,-0.26279,d de Cohen (dz),0.56081,empata
+M4 deriva del taller,pinball,QRF + conformal,GBM cuantílico,18,-0.00113,-0.00201,-0.00029,-0.00111,-0.00439,0.00152,0.22059,t pareada,0.0237,-0.58555,d de Cohen (dz),0.07109,empata
+M4 deriva del taller,pinball,QRF + conformal,QRF,18,3e-05,-0.0005,0.00049,0.0002,-0.00291,0.00154,0.03554,Wilcoxon,0.34655,0.26316,correlación biserial de rangos,0.56081,empata
+M5 disponibilidad baja,mae_hh,QRF + conformal,Empírico,18,-0.56498,-3.15959,1.87084,-0.21851,-16.52432,11.86827,0.00562,Wilcoxon,0.79871,-0.07602,correlación biserial de rangos,1.0,empata
+M5 disponibilidad baja,mae_hh,QRF + conformal,GBM cuantílico,18,0.07438,-0.21862,0.35971,0.11748,-1.23194,1.32889,0.98915,t pareada,0.62804,0.1163,d de Cohen (dz),1.0,empata
+M5 disponibilidad baja,mae_hh,QRF + conformal,QRF,18,0.0,0.0,0.0,0.0,0.0,0.0,,sin diferencias,1.0,0.0,—,1.0,empata
+M5 disponibilidad baja,mae_hh,QRF + conformal,RF puntual,18,0.32137,0.0816,0.58039,0.11919,-0.39138,1.2993,0.036,Wilcoxon,0.05994,0.50877,correlación biserial de rangos,0.29968,empata
+M5 disponibilidad baja,mae_hh,QRF + conformal,Ratio vigente,18,-1.09578,-5.52277,2.58435,1.01299,-29.6674,9.00839,0.00351,Wilcoxon,0.83173,0.06433,correlación biserial de rangos,1.0,empata
+M5 disponibilidad baja,mae_hh,QRF + conformal,Regresión lineal,18,-9.70041,-15.50235,-4.48453,-7.04242,-34.73421,8.34736,0.23141,t pareada,0.00392,-0.78624,d de Cohen (dz),0.0235,gana
+M5 disponibilidad baja,pinball,QRF + conformal,Empírico,18,-0.00198,-0.00614,0.00231,-0.00136,-0.02241,0.02418,0.00654,Wilcoxon,0.18147,-0.36842,correlación biserial de rangos,0.36293,empata
+M5 disponibilidad baja,pinball,QRF + conformal,GBM cuantílico,18,-0.00237,-0.00321,-0.00154,-0.00236,-0.00589,0.00081,0.63036,t pareada,6e-05,-1.2547,d de Cohen (dz),0.00017,gana
+M5 disponibilidad baja,pinball,QRF + conformal,QRF,18,-0.00024,-0.00065,0.00015,-0.0002,-0.00153,0.00118,0.19267,t pareada,0.26855,-0.2696,d de Cohen (dz),0.36293,empata

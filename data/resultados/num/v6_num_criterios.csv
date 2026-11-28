@@ -1,0 +1,12 @@
+mundo,criterio,valor,cumple
+M1 ratio casi correcto,MAE de horas menor que el ratio vigente,-0.03625684410667773,True
+M1 ratio casi correcto,Cobertura P10-P90 en 0.80 ± 0.05,0.8217948717948719,True
+M2 sesgo sistemático,MAE de horas menor que el ratio vigente,-0.31186381394934415,True
+M2 sesgo sistemático,Cobertura P10-P90 en 0.80 ± 0.05,0.8071225071225072,True
+M3 no lineal y colas pesadas,MAE de horas menor que el ratio vigente,0.06869160230762361,False
+M3 no lineal y colas pesadas,Cobertura P10-P90 en 0.80 ± 0.05,0.8284900284900286,True
+M4 deriva del taller,MAE de horas menor que el ratio vigente,-0.03233854921504076,True
+M4 deriva del taller,Cobertura P10-P90 en 0.80 ± 0.05,0.8156695156695157,True
+M5 disponibilidad baja,MAE de horas menor que el ratio vigente,-1.095775052315723,True
+M5 disponibilidad baja,Cobertura P10-P90 en 0.80 ± 0.05,0.7955840455840456,True
+todos,Tiempo máximo por cotización <= 300 s,0.905792236328125,True

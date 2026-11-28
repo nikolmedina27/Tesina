@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | R1 | Ratios HH/t estáticos y desactualizados | 28.9 | C1 + C2 (QRF) | φ = HH_real / HH_ratio oculto en el gemelo: sesgo por proyecto, piezas/t, % planchas, contratista, aprendizaje, escala (`dss/gemelo/generador.py`) | D1/D2 frente a E1/E2 (con y sin QRF) |
 | R2 | Disponibilidad de planta asumida al 100 % (sin TPM) | 24.4 | C3 (Dₖ, MTBF) | Fallas Weibull por máquina (MTBF 90/60/110/220 h), reparación lognormal, preventivos; la carga de otros proyectos ocupa las 4 máquinas | D1/D2 frente a A0; escenario de disponibilidad baja |
-| R3 | Desconexión de datos comercial–taller | 24.4 | C1 + C4 | El DSS solo aprende de proyectos terminados con tareo; el lazo C4 reentrena con datos nuevos | D0 (alerta), D3/D4 (gestión), experimento de deriva |
+| R3 | La cotización no incorpora la información del taller (antes: «desconexión de datos comercial–taller»); indicador I23 | 24.4 | C1 + C4 | El DSS solo aprende de proyectos terminados con tareo; el lazo C4 reentrena con datos nuevos | D0 (alerta), D3/D4 (gestión), experimento de deriva |
 | S1 | Reprogramaciones por descoordinación | 8.9 | C3 (programación de cartera) | Prioridad de proyectos en máquinas compartidas; re-pronóstico cada 12 días | D3/D4 |
 | S2 | Gestión reactiva de compras | 6.7 | C3 (esperas aprendidas) | Plazo de proveedor por paquete (lognormal, mediana 6 d); espera de material antes del habilitado | Escenario de proveedores lentos |
 | S3 | Falta de KPI en tiempo real | 4.4 | Tableros (artefacto) | No se simula (efecto organizacional) | Juicio experto |
@@ -51,6 +51,31 @@ Notación: *p* = proyecto de la muestra de estudio (25), *s* = semilla (réplica
 | I6 | Costo total ajustado | penalidad + costo de palancas + costo comercial del plazo extra (% del presupuesto) | A0 del gemelo | menor que A0 | `exp6_resumen.csv` |
 
 `py scripts/linea_base.py` recalcula I1–I5 desde la BD y reproduce la Tabla 14.
+
+### 2.1b Indicador de integración de la causa R3 (propuesto el 28/11/2026)
+
+**I23 · Cobertura de información del taller en la cotización (CIT)** = variables del taller usadas al cotizar ÷ variables necesarias × 100. Meta: 100 %.
+
+| Variable | Cotización actual (**por confirmar** con gerente y jefe de producción) | SteelPlan | Origen del dato hoy |
+|---|---|---|---|
+| Carga por proyectos en curso | No | Sí | Calculada con fechas reales |
+| Horas por proceso según el historial | No | Sí | Ratios construidos |
+| Disponibilidad de máquinas | No | Sí | Supuesto |
+| Plazos de servicios externos | No | Sí | Estimado o supuesto |
+| CIT | 0 % (provisional) | 100 % | |
+
+**Ficha para el árbol de problemas** (pasar al Word de la tesis):
+
+- **Problema:** incumplimiento de las fechas de entrega (OTD 76.0 % en la muestra de 25; 68.4 % en los 38).
+- **Causa raíz 3:** la cotización no incorpora la información del taller (24.4 % de la encuesta, obtenido con el nombre anterior).
+- **Subcausas (por confirmar con la empresa):** no se consulta la carga en curso; no se usan las horas del historial; se asume disponibilidad total de máquinas; no se consideran los plazos de terceros.
+- **Indicador:** CIT. Actual 0 % (provisional); meta 100 %.
+- **Solución:** SteelPlan integra las cuatro variables al calcular la fecha.
+- Las horas y la disponibilidad se cruzan con R1 y R2: esas causas tratan la calidad del dato; R3, si llega al cotizar.
+
+- Es un indicador de **integración**: el 100 % se logra por diseño y no demuestra por sí solo menos atrasos. Se acompaña de I1.
+- Demostración: cada variable entra en el cálculo y la fecha cambia al modificarla (**pendiente de ejecutar**).
+- No usar como evidencia: con 38 y con 25 proyectos, la carga (proyectos en curso al inicio) no se asoció con atraso ni con plazo cotizado (Spearman, p > 0.28; cálculo exploratorio sin script guardado). En los experimentos numéricos, quitar la carga no cambió significativamente I1.
 
 ### 2.2 Indicadores de los componentes
 

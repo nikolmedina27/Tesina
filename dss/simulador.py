@@ -181,7 +181,7 @@ def simular_mundo(mundo, P, X, feats, con, lam=LAM_DEFECTO, R=3000, semilla=2026
         ext = ext_plan * np.exp(rng.normal(0, 0.2, (R, 2)))
         o = programar(hh_ratio[None, :] * phi, crew, disp, ext, lam=lam)
         err = o['fin'] - proj.n_real
-        mejor = np.abs(err).min()
+        mejor = np.nanmin(np.abs(err))            # las réplicas que no terminan en el horizonte (NaN) no son candidatas
         cand = np.flatnonzero(np.abs(err) == mejor)
         r = int(rng.choice(cand))
         acept = float((np.abs(err) <= 1).mean())

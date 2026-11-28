@@ -1,0 +1,196 @@
+modo,mundo,metrica,referencia,contra,n,diferencia,ic_inf,ic_sup,mediana,minimo,maximo,shapiro_p,prueba,p,efecto,tipo_efecto,p_holm,veredicto
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Colchón fijo (L1),18,-4.72222,-13.61111,0.0,0.0,-75.0,0.0,0.0,Wilcoxon,0.5,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Cotizador,18,11.94444,-12.5,36.11111,0.0,-100.0,100.0,0.00058,Wilcoxon,0.375,0.47619,correlación biserial de rangos,1.0,empata
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin QRF,18,-4.16667,-11.94444,0.0,0.0,-65.0,0.0,0.0,Wilcoxon,0.5,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin carga del taller,18,-4.16667,-9.72222,-0.55556,0.0,-45.0,0.0,0.0,Wilcoxon,0.125,-1.0,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin conformal,18,-2.5,-6.94444,0.0,0.0,-35.0,0.0,0.0,Wilcoxon,0.5,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,-1.66667,-4.44444,0.0,0.0,-20.0,0.0,0.0,Wilcoxon,0.5,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin disponibilidad,18,-1.11111,-3.05556,0.0,0.0,-15.0,0.0,0.0,Wilcoxon,0.5,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Colchón fijo (L1),18,-0.35911,-1.3374,0.60747,-0.17208,-4.25532,4.09091,0.99254,t pareada,0.4872,-0.1674,d de Cohen (dz),0.4872,empata
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Cotizador,18,7.10636,4.25769,9.8648,7.41387,-7.41379,20.79545,0.63479,t pareada,0.00015,1.14027,d de Cohen (dz),0.00046,pierde
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Sin QRF,18,-2.70092,-3.23027,-2.25807,-2.40152,-5.57471,-1.57895,0.00183,Wilcoxon,1e-05,-1.0,correlación biserial de rangos,5e-05,gana
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Sin carga del taller,18,-2.73243,-3.43266,-1.88702,-3.37719,-4.71154,1.74242,0.0032,Wilcoxon,5e-05,-0.95322,correlación biserial de rangos,0.00021,gana
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Sin conformal,18,-1.09685,-1.32156,-0.90236,-1.00806,-2.30769,-0.39474,0.15914,t pareada,0.0,-2.35827,d de Cohen (dz),0.0,gana
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Sin correlación (rho=0),18,-0.7478,-0.93881,-0.58429,-0.69296,-1.63793,-0.26316,0.03273,Wilcoxon,1e-05,-1.0,correlación biserial de rangos,5e-05,gana
+ajustado,M1 ratio casi correcto,extra,SteelPlan completo,Sin disponibilidad,18,-0.23945,-0.44088,-0.05243,-0.22614,-1.15385,0.52632,0.97122,t pareada,0.03434,-0.54227,d de Cohen (dz),0.06868,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Colchón fijo (L1),18,0.15833,0.01111,0.34167,0.0,0.0,1.3,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Cotizador,18,-0.89722,-1.91667,0.10285,0.0,-5.0,4.3,0.00098,Wilcoxon,0.20312,-0.57143,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Sin QRF,18,0.17222,0.01111,0.36667,0.0,0.0,1.35,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Sin carga del taller,18,0.26944,0.01111,0.60833,0.0,0.0,2.25,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Sin conformal,18,0.12222,0.01111,0.26389,0.0,0.0,1.05,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Sin correlación (rho=0),18,0.09167,0.01111,0.20833,0.0,0.0,0.95,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.875,empata
+ajustado,M1 ratio casi correcto,tarde,SteelPlan completo,Sin disponibilidad,18,0.05833,0.00556,0.125,0.0,0.0,0.45,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.875,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Colchón fijo (L1),18,0.0,-4.44444,6.38889,0.0,-15.0,45.0,0.0,Wilcoxon,0.5625,-0.33333,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Cotizador,18,16.66667,-3.05556,37.77778,0.0,-55.0,100.0,0.00011,Wilcoxon,0.30469,0.44444,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin QRF,18,2.22222,-2.77778,8.61111,0.0,-10.0,45.0,0.0,Wilcoxon,0.8125,0.2,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin carga del taller,18,4.16667,0.0,9.44444,0.0,0.0,40.0,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin conformal,18,2.77778,0.55556,5.55556,0.0,0.0,20.0,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.75,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,0.83333,0.0,2.22222,0.0,0.0,10.0,0.0,Wilcoxon,0.5,1.0,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin disponibilidad,18,3.88889,0.83333,8.05556,0.0,0.0,30.0,0.0,Wilcoxon,0.0625,1.0,correlación biserial de rangos,0.4375,empata
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Colchón fijo (L1),18,3.17255,1.39327,5.04765,2.56244,-5.0,14.47368,0.09704,t pareada,0.00368,0.79309,d de Cohen (dz),0.01103,pierde
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Cotizador,18,10.8201,7.88065,13.88536,10.01314,-0.68966,25.0,0.82476,t pareada,0.0,1.60282,d de Cohen (dz),2e-05,pierde
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Sin QRF,18,0.69237,-0.94664,2.31613,0.39834,-6.19318,8.33333,0.47508,t pareada,0.42808,0.19136,d de Cohen (dz),0.42808,empata
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Sin carga del taller,18,1.21256,0.36052,2.25572,0.0,0.0,6.14035,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.0625,empata
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Sin conformal,18,1.56102,1.34901,1.79061,1.45982,0.85106,2.81609,0.31315,t pareada,0.0,3.10847,d de Cohen (dz),0.0,pierde
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Sin correlación (rho=0),18,0.95647,0.69159,1.24089,0.84928,-0.10638,2.52874,0.46788,t pareada,1e-05,1.53981,d de Cohen (dz),3e-05,pierde
+ajustado,M2 sesgo sistemático,extra,SteelPlan completo,Sin disponibilidad,18,1.69928,1.47103,1.96295,1.60256,0.94828,3.33333,0.01974,Wilcoxon,1e-05,1.0,correlación biserial de rangos,3e-05,pierde
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Colchón fijo (L1),18,-0.08889,-0.35,0.05556,0.0,-2.2,0.2,0.0,Wilcoxon,0.40625,0.42857,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Cotizador,18,-1.14444,-2.13611,-0.30833,0.0,-5.0,0.8,3e-05,Wilcoxon,0.15625,-0.55556,correlación biserial de rangos,0.78125,empata
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Sin QRF,18,-0.1,-0.33056,0.03333,0.0,-1.95,0.15,0.0,Wilcoxon,0.75,-0.2,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Sin carga del taller,18,-0.075,-0.18611,0.0,0.0,-0.9,0.0,0.0,Wilcoxon,0.25,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Sin conformal,18,-0.08333,-0.16111,-0.02222,0.0,-0.5,0.0,0.0,Wilcoxon,0.03125,-1.0,correlación biserial de rangos,0.1875,empata
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.02222,-0.05556,0.0,0.0,-0.25,0.0,0.0,Wilcoxon,0.5,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M2 sesgo sistemático,tarde,SteelPlan completo,Sin disponibilidad,18,-0.12222,-0.23333,-0.03611,0.0,-0.85,0.0,1e-05,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.10938,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Colchón fijo (L1),18,-1.66667,-7.22222,4.16667,0.0,-30.0,35.0,0.00017,Wilcoxon,0.59375,-0.28571,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Cotizador,18,15.0,-5.55556,36.66667,0.0,-65.0,100.0,0.00056,Wilcoxon,0.3125,0.4,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin QRF,18,1.94444,-3.61111,8.33333,0.0,-20.0,35.0,5e-05,Wilcoxon,0.78125,0.19048,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin carga del taller,18,-0.83333,-5.27778,4.16667,0.0,-20.0,30.0,0.00033,Wilcoxon,0.65625,-0.2381,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin conformal,18,-0.83333,-1.66667,0.0,0.0,-5.0,0.0,0.0,Wilcoxon,0.25,-1.0,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,-2.22222,-4.44444,-0.55556,0.0,-15.0,0.0,1e-05,Wilcoxon,0.0625,-1.0,correlación biserial de rangos,0.4375,empata
+ajustado,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin disponibilidad,18,-0.83333,-2.22222,0.55556,0.0,-10.0,5.0,2e-05,Wilcoxon,0.5,-0.6,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Colchón fijo (L1),18,2.20765,0.71289,3.73723,2.71212,-4.57447,10.96491,0.35522,t pareada,0.01155,0.66706,d de Cohen (dz),0.0462,pierde
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Cotizador,18,9.89031,7.12257,12.73393,8.88258,-2.06897,21.49123,0.92525,t pareada,0.0,1.57626,d de Cohen (dz),2e-05,pierde
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin QRF,18,0.4028,-1.24097,1.939,1.0545,-6.42045,6.31579,0.413,t pareada,0.63443,0.11412,d de Cohen (dz),1.0,empata
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin carga del taller,18,-0.75859,-1.59143,0.23785,-1.73665,-2.29885,4.16667,0.00016,Wilcoxon,0.07368,-0.48538,correlación biserial de rangos,0.22105,empata
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin conformal,18,0.04807,-0.22921,0.33593,-0.07786,-1.09091,1.06061,0.38958,t pareada,0.75381,0.07513,d de Cohen (dz),1.0,empata
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin correlación (rho=0),18,-0.80886,-0.95161,-0.65865,-0.81439,-1.27273,-0.24194,0.21598,t pareada,0.0,-2.45719,d de Cohen (dz),0.0,gana
+ajustado,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin disponibilidad,18,-0.35042,-0.5509,-0.13139,-0.37013,-1.12903,0.87719,0.2184,t pareada,0.00511,-0.75706,d de Cohen (dz),0.02557,gana
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Colchón fijo (L1),18,0.0,-0.20556,0.15,0.0,-1.5,0.6,0.0,Wilcoxon,0.4375,0.42857,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Cotizador,18,-1.05833,-2.03062,-0.19431,0.0,-5.0,1.45,0.00012,Wilcoxon,0.15625,-0.55556,correlación biserial de rangos,0.78125,empata
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin QRF,18,-0.07778,-0.30556,0.06389,0.0,-1.85,0.25,0.0,Wilcoxon,1.0,0.0,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin carga del taller,18,0.07222,-0.02222,0.19722,0.0,-0.3,0.9,3e-05,Wilcoxon,0.3125,0.52381,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin conformal,18,0.025,0.0,0.05833,0.0,0.0,0.25,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,1.0,empata
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin correlación (rho=0),18,0.075,0.01944,0.15,0.0,0.0,0.6,0.0,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.21875,empata
+ajustado,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin disponibilidad,18,0.03889,0.0,0.08889,0.0,-0.05,0.35,0.0,Wilcoxon,0.125,0.86667,correlación biserial de rangos,0.75,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Colchón fijo (L1),18,-2.5,-9.72222,5.55556,0.0,-35.0,50.0,0.00062,Wilcoxon,0.35938,-0.38889,correlación biserial de rangos,1.0,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Cotizador,18,14.16667,-5.83333,35.55556,0.0,-50.0,100.0,0.00091,Wilcoxon,0.41602,0.30909,correlación biserial de rangos,1.0,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin QRF,18,-1.11111,-7.77778,6.38889,0.0,-35.0,50.0,0.00015,Wilcoxon,0.44531,-0.33333,correlación biserial de rangos,1.0,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin carga del taller,18,-7.22222,-13.61111,-2.22222,0.0,-45.0,0.0,2e-05,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.10938,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin conformal,18,-2.77778,-5.27778,-0.55556,0.0,-15.0,0.0,1e-05,Wilcoxon,0.0625,-1.0,correlación biserial de rangos,0.3125,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,-3.88889,-6.94444,-1.38889,0.0,-20.0,0.0,4e-05,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.10938,empata
+ajustado,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin disponibilidad,18,-1.11111,-3.05556,0.55556,0.0,-10.0,5.0,0.0004,Wilcoxon,0.34375,-0.52381,correlación biserial de rangos,1.0,empata
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Colchón fijo (L1),18,1.93339,0.49693,3.66791,0.98169,-4.04255,12.63158,0.01443,Wilcoxon,0.00934,0.69935,correlación biserial de rangos,0.03735,pierde
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Cotizador,18,9.62145,6.97355,12.38336,8.75079,-0.94828,23.15789,0.98174,t pareada,0.0,1.59836,d de Cohen (dz),2e-05,pierde
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Sin QRF,18,-2.06183,-4.3116,-0.03589,-0.9063,-12.95455,5.35088,0.3011,t pareada,0.08481,-0.43138,d de Cohen (dz),0.12108,empata
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Sin carga del taller,18,-3.23389,-4.09681,-2.199,-4.09593,-5.86207,1.66667,0.00275,Wilcoxon,0.00014,-0.91813,correlación biserial de rangos,0.00072,gana
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Sin conformal,18,-0.30454,-0.5867,-0.01781,-0.28054,-1.54545,0.72581,0.81933,t pareada,0.06054,-0.47384,d de Cohen (dz),0.12108,empata
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Sin correlación (rho=0),18,-0.85261,-1.02748,-0.68802,-0.8845,-1.72727,-0.17544,0.97822,t pareada,0.0,-2.23568,d de Cohen (dz),0.0,gana
+ajustado,M4 deriva del taller,extra,SteelPlan completo,Sin disponibilidad,18,-0.23966,-0.43204,-0.04436,-0.33991,-0.87302,0.61404,0.23265,t pareada,0.03315,-0.54644,d de Cohen (dz),0.09944,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Colchón fijo (L1),18,-0.01944,-0.28056,0.15833,0.0,-1.95,0.55,0.0,Wilcoxon,0.23438,0.5,correlación biserial de rangos,0.78125,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Cotizador,18,-1.075,-2.06944,-0.19993,0.0,-5.05,1.05,0.0001,Wilcoxon,0.22461,-0.45455,correlación biserial de rangos,0.78125,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Sin QRF,18,0.01667,-0.14722,0.13889,0.0,-1.15,0.55,1e-05,Wilcoxon,0.19531,0.55556,correlación biserial de rangos,0.78125,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Sin carga del taller,18,0.2,0.04722,0.41389,0.0,0.0,1.65,0.0,Wilcoxon,0.01562,1.0,correlación biserial de rangos,0.09375,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Sin conformal,18,0.05833,0.01944,0.10556,0.0,0.0,0.3,4e-05,Wilcoxon,0.01562,1.0,correlación biserial de rangos,0.09375,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Sin correlación (rho=0),18,0.09444,0.03611,0.16111,0.0,0.0,0.45,9e-05,Wilcoxon,0.00781,1.0,correlación biserial de rangos,0.05469,empata
+ajustado,M4 deriva del taller,tarde,SteelPlan completo,Sin disponibilidad,18,0.02222,-0.01111,0.05833,0.0,-0.15,0.2,0.00105,Wilcoxon,0.21094,0.52778,correlación biserial de rangos,0.78125,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Colchón fijo (L1),18,-1.66667,-10.55556,6.38889,0.0,-60.0,45.0,1e-05,Wilcoxon,0.53125,-0.33333,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Cotizador,18,15.0,-5.84028,36.95139,0.0,-60.0,100.0,0.00038,Wilcoxon,0.28906,0.42222,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin QRF,18,-0.55556,-6.94444,6.66667,0.0,-40.0,45.0,1e-05,Wilcoxon,0.71875,-0.2381,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin carga del taller,18,0.83333,-4.72222,6.38889,0.0,-25.0,30.0,0.00064,Wilcoxon,0.71875,0.19048,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin conformal,18,3.05556,0.83333,5.83333,0.0,0.0,20.0,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.21875,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,-0.27778,-1.11111,0.55556,0.0,-5.0,5.0,0.0,Wilcoxon,1.0,-0.33333,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin disponibilidad,18,-6.38889,-13.33333,-1.11111,0.0,-50.0,0.0,0.0,Wilcoxon,0.0625,-1.0,correlación biserial de rangos,0.375,empata
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Colchón fijo (L1),18,1.0003,-0.37333,2.55314,1.25731,-3.93617,10.0,0.07023,t pareada,0.20102,0.31354,d de Cohen (dz),0.40204,empata
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Cotizador,18,10.02653,6.96398,13.16805,10.24901,-0.94828,24.21053,0.22678,t pareada,1e-05,1.41743,d de Cohen (dz),7e-05,pierde
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Sin QRF,18,-1.44797,-2.62121,-0.12797,-1.81631,-7.21591,5.87719,0.05464,t pareada,0.04156,-0.51959,d de Cohen (dz),0.12468,empata
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Sin carga del taller,18,-0.5347,-1.53298,0.67712,-1.86657,-2.70115,5.35088,0.00021,Wilcoxon,0.32709,-0.26316,correlación biserial de rangos,0.40204,empata
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Sin conformal,18,1.1601,0.95646,1.35674,1.17059,0.21277,2.12644,0.87414,t pareada,0.0,2.56365,d de Cohen (dz),0.0,pierde
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Sin correlación (rho=0),18,0.40838,0.15891,0.65123,0.40584,-0.95745,1.66667,0.32186,t pareada,0.0059,0.74132,d de Cohen (dz),0.02362,pierde
+ajustado,M5 disponibilidad baja,extra,SteelPlan completo,Sin disponibilidad,18,-2.09225,-2.4924,-1.64973,-2.13978,-3.54839,0.17544,0.08396,t pareada,0.0,-2.21363,d de Cohen (dz),0.0,gana
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Colchón fijo (L1),18,-0.025,-0.23056,0.16111,0.0,-1.2,1.1,4e-05,Wilcoxon,1.0,0.04762,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Cotizador,18,-1.13611,-2.16951,-0.23326,0.0,-5.75,1.1,0.00012,Wilcoxon,0.15625,-0.55556,correlación biserial de rangos,0.78125,empata
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Sin QRF,18,-0.04167,-0.26111,0.13611,0.0,-1.5,0.9,1e-05,Wilcoxon,1.0,0.04762,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Sin carga del taller,18,0.04722,-0.06667,0.19722,0.0,-0.4,1.05,4e-05,Wilcoxon,0.60938,0.25,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Sin conformal,18,-0.08611,-0.16667,-0.02222,0.0,-0.5,0.0,1e-05,Wilcoxon,0.03125,-1.0,correlación biserial de rangos,0.21875,empata
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.00556,-0.03333,0.01944,0.0,-0.15,0.15,0.00018,Wilcoxon,1.0,-0.06667,correlación biserial de rangos,1.0,empata
+ajustado,M5 disponibilidad baja,tarde,SteelPlan completo,Sin disponibilidad,18,0.14722,0.01944,0.32229,0.0,0.0,1.35,0.0,Wilcoxon,0.0625,1.0,correlación biserial de rangos,0.375,empata
+alfa 0.80,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Cotizador,18,10.27778,-15.55556,33.61111,0.0,-100.0,100.0,0.00068,Wilcoxon,0.53125,0.33333,correlación biserial de rangos,1.0,empata
+alfa 0.80,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin QRF,18,0.55556,-0.55556,1.94444,0.0,-5.0,10.0,0.0,Wilcoxon,0.75,0.5,correlación biserial de rangos,1.0,empata
+alfa 0.80,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin carga del taller,18,7.5,0.0,17.77778,0.0,0.0,65.0,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,1.0,empata
+alfa 0.80,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin conformal,18,0.55556,0.0,1.38889,0.0,0.0,5.0,0.0,Wilcoxon,0.5,1.0,correlación biserial de rangos,1.0,empata
+alfa 0.80,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,0.83333,0.0,1.66667,0.0,0.0,5.0,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,1.0,empata
+alfa 0.80,M1 ratio casi correcto,a_tiempo,SteelPlan completo,Sin disponibilidad,18,4.44444,1.38889,8.05556,0.0,0.0,25.0,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.1875,empata
+alfa 0.80,M1 ratio casi correcto,extra,SteelPlan completo,Cotizador,18,5.93454,3.08395,8.68207,6.17259,-8.62069,19.60227,0.55586,t pareada,0.00085,0.95254,d de Cohen (dz),0.00254,pierde
+alfa 0.80,M1 ratio casi correcto,extra,SteelPlan completo,Sin QRF,18,0.83346,0.36812,1.26593,1.02418,-1.66667,2.36842,0.13633,t pareada,0.00279,0.82299,d de Cohen (dz),0.00559,pierde
+alfa 0.80,M1 ratio casi correcto,extra,SteelPlan completo,Sin carga del taller,18,1.01525,0.30219,1.91208,0.0,0.0,6.21212,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.03125,pierde
+alfa 0.80,M1 ratio casi correcto,extra,SteelPlan completo,Sin conformal,18,0.34419,0.24738,0.45662,0.32002,0.0,1.0,0.10316,t pareada,1e-05,1.47174,d de Cohen (dz),4e-05,pierde
+alfa 0.80,M1 ratio casi correcto,extra,SteelPlan completo,Sin correlación (rho=0),18,0.56495,0.44664,0.6891,0.55955,0.08621,1.07955,0.99786,t pareada,0.0,2.12763,d de Cohen (dz),0.0,pierde
+alfa 0.80,M1 ratio casi correcto,extra,SteelPlan completo,Sin disponibilidad,18,1.16441,0.98291,1.35797,1.00927,0.57692,1.92982,0.08923,t pareada,0.0,2.73022,d de Cohen (dz),0.0,pierde
+alfa 0.80,M1 ratio casi correcto,tarde,SteelPlan completo,Cotizador,18,-0.76667,-1.80014,0.28889,0.0,-5.0,5.0,0.00205,Wilcoxon,0.3125,-0.46429,correlación biserial de rangos,0.5625,empata
+alfa 0.80,M1 ratio casi correcto,tarde,SteelPlan completo,Sin QRF,18,-0.14722,-0.33062,-0.00278,0.0,-1.35,0.1,0.0,Wilcoxon,0.1875,-0.73333,correlación biserial de rangos,0.5625,empata
+alfa 0.80,M1 ratio casi correcto,tarde,SteelPlan completo,Sin carga del taller,18,-0.13333,-0.27222,0.0,0.0,-0.85,0.0,0.0,Wilcoxon,0.25,-1.0,correlación biserial de rangos,0.5625,empata
+alfa 0.80,M1 ratio casi correcto,tarde,SteelPlan completo,Sin conformal,18,-0.02778,-0.04722,-0.01111,0.0,-0.1,0.0,2e-05,Wilcoxon,0.03125,-1.0,correlación biserial de rangos,0.125,empata
+alfa 0.80,M1 ratio casi correcto,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.05833,-0.12778,-0.01111,0.0,-0.55,0.0,0.0,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.07812,empata
+alfa 0.80,M1 ratio casi correcto,tarde,SteelPlan completo,Sin disponibilidad,18,-0.13611,-0.23333,-0.05,0.0,-0.55,0.0,9e-05,Wilcoxon,0.00781,-1.0,correlación biserial de rangos,0.04688,gana
+alfa 0.80,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Cotizador,18,11.94444,-9.44444,34.72222,0.0,-65.0,100.0,0.00133,Wilcoxon,0.40625,0.33333,correlación biserial de rangos,0.8125,empata
+alfa 0.80,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin QRF,18,3.33333,-3.88889,12.5,0.0,-25.0,65.0,2e-05,Wilcoxon,0.95312,0.07143,correlación biserial de rangos,0.95312,empata
+alfa 0.80,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin carga del taller,18,4.44444,0.0,10.0,0.0,0.0,40.0,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,0.75,empata
+alfa 0.80,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin conformal,18,3.61111,1.11111,6.66667,0.0,0.0,20.0,3e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,5.27778,2.22222,8.88889,0.0,0.0,25.0,0.00021,Wilcoxon,0.00781,1.0,correlación biserial de rangos,0.04688,gana
+alfa 0.80,M2 sesgo sistemático,a_tiempo,SteelPlan completo,Sin disponibilidad,18,3.88889,1.38889,7.22222,0.0,0.0,20.0,3e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M2 sesgo sistemático,extra,SteelPlan completo,Cotizador,18,8.84553,5.97342,11.81984,7.8828,-2.32759,22.7193,0.81341,t pareada,3e-05,1.34452,d de Cohen (dz),8e-05,pierde
+alfa 0.80,M2 sesgo sistemático,extra,SteelPlan completo,Sin QRF,18,2.3804,0.68217,4.12247,2.19549,-4.1954,11.49123,0.64043,t pareada,0.0168,0.6249,d de Cohen (dz),0.03359,pierde
+alfa 0.80,M2 sesgo sistemático,extra,SteelPlan completo,Sin carga del taller,18,1.22572,0.35543,2.30429,0.0,0.0,6.51515,1e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.03359,pierde
+alfa 0.80,M2 sesgo sistemático,extra,SteelPlan completo,Sin conformal,18,1.26677,1.0315,1.48974,1.39277,0.26316,2.01149,0.52135,t pareada,0.0,2.45794,d de Cohen (dz),0.0,pierde
+alfa 0.80,M2 sesgo sistemático,extra,SteelPlan completo,Sin correlación (rho=0),18,2.07927,1.8059,2.33564,1.99491,0.74468,3.01136,0.75818,t pareada,0.0,3.49477,d de Cohen (dz),0.0,pierde
+alfa 0.80,M2 sesgo sistemático,extra,SteelPlan completo,Sin disponibilidad,18,1.46726,1.20224,1.75418,1.34768,0.61404,3.07018,0.19999,t pareada,0.0,2.34228,d de Cohen (dz),0.0,pierde
+alfa 0.80,M2 sesgo sistemático,tarde,SteelPlan completo,Cotizador,18,-0.98056,-1.92778,-0.125,0.0,-5.0,1.45,0.0002,Wilcoxon,0.22266,-0.45455,correlación biserial de rangos,0.66797,empata
+alfa 0.80,M2 sesgo sistemático,tarde,SteelPlan completo,Sin QRF,18,-0.29167,-0.75833,0.03889,0.0,-3.65,0.4,0.0,Wilcoxon,0.74219,-0.16667,correlación biserial de rangos,0.74219,empata
+alfa 0.80,M2 sesgo sistemático,tarde,SteelPlan completo,Sin carga del taller,18,-0.11389,-0.26667,0.0,0.0,-1.15,0.0,0.0,Wilcoxon,0.25,-1.0,correlación biserial de rangos,0.66797,empata
+alfa 0.80,M2 sesgo sistemático,tarde,SteelPlan completo,Sin conformal,18,-0.08056,-0.15,-0.025,0.0,-0.5,0.0,2e-05,Wilcoxon,0.00781,-1.0,correlación biserial de rangos,0.03906,gana
+alfa 0.80,M2 sesgo sistemático,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.18056,-0.30556,-0.07222,-0.05,-0.8,0.0,0.00018,Wilcoxon,0.00195,-1.0,correlación biserial de rangos,0.01172,gana
+alfa 0.80,M2 sesgo sistemático,tarde,SteelPlan completo,Sin disponibilidad,18,-0.13611,-0.23056,-0.05278,0.0,-0.55,0.0,8e-05,Wilcoxon,0.00781,-1.0,correlación biserial de rangos,0.03906,gana
+alfa 0.80,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Cotizador,18,15.0,-5.55556,36.66667,0.0,-65.0,100.0,0.00056,Wilcoxon,0.3125,0.4,correlación biserial de rangos,0.75,empata
+alfa 0.80,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin QRF,18,3.33333,-3.61111,11.94444,0.0,-20.0,60.0,1e-05,Wilcoxon,0.71875,0.19048,correlación biserial de rangos,0.75,empata
+alfa 0.80,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin carga del taller,18,5.83333,0.0,13.89583,0.0,0.0,65.0,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,0.75,empata
+alfa 0.80,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin conformal,18,3.88889,0.83333,7.5,0.0,0.0,20.0,0.0,Wilcoxon,0.0625,1.0,correlación biserial de rangos,0.3125,empata
+alfa 0.80,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,3.61111,0.83333,6.94444,0.0,0.0,20.0,1e-05,Wilcoxon,0.0625,1.0,correlación biserial de rangos,0.3125,empata
+alfa 0.80,M3 no lineal y colas pesadas,a_tiempo,SteelPlan completo,Sin disponibilidad,18,5.0,1.94444,8.61111,0.0,0.0,20.0,5e-05,Wilcoxon,0.00781,1.0,correlación biserial de rangos,0.04688,gana
+alfa 0.80,M3 no lineal y colas pesadas,extra,SteelPlan completo,Cotizador,18,9.89031,7.12257,12.73393,8.88258,-2.06897,21.49123,0.92525,t pareada,0.0,1.57626,d de Cohen (dz),1e-05,pierde
+alfa 0.80,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin QRF,18,2.04957,0.44522,3.58653,2.53571,-4.31034,8.24561,0.50221,t pareada,0.0232,0.58798,d de Cohen (dz),0.04641,pierde
+alfa 0.80,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin carga del taller,18,1.13683,0.32628,2.11675,0.0,0.0,6.28788,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.04641,pierde
+alfa 0.80,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin conformal,18,1.67065,1.40053,1.94878,1.5576,0.63636,2.5,0.13494,t pareada,0.0,2.70304,d de Cohen (dz),0.0,pierde
+alfa 0.80,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin correlación (rho=0),18,2.27402,1.99724,2.54805,2.26784,1.06383,3.16092,0.31686,t pareada,0.0,3.67243,d de Cohen (dz),0.0,pierde
+alfa 0.80,M3 no lineal y colas pesadas,extra,SteelPlan completo,Sin disponibilidad,18,1.60091,1.39004,1.84301,1.45857,0.81818,3.07018,0.06535,t pareada,0.0,3.12112,d de Cohen (dz),0.0,pierde
+alfa 0.80,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Cotizador,18,-1.05833,-2.03062,-0.19431,0.0,-5.0,1.45,0.00012,Wilcoxon,0.15625,-0.55556,correlación biserial de rangos,0.46875,empata
+alfa 0.80,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin QRF,18,-0.22778,-0.59174,0.025,0.0,-2.9,0.25,0.0,Wilcoxon,0.4375,-0.42857,correlación biserial de rangos,0.5,empata
+alfa 0.80,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin carga del taller,18,-0.08056,-0.19167,0.0,0.0,-0.85,0.0,0.0,Wilcoxon,0.25,-1.0,correlación biserial de rangos,0.5,empata
+alfa 0.80,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin conformal,18,-0.125,-0.23889,-0.03604,0.0,-0.8,0.0,1e-05,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.07812,empata
+alfa 0.80,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.16111,-0.31389,-0.04167,0.0,-1.0,0.0,0.0,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.07812,empata
+alfa 0.80,M3 no lineal y colas pesadas,tarde,SteelPlan completo,Sin disponibilidad,18,-0.14444,-0.25833,-0.05278,-0.025,-0.75,0.0,3e-05,Wilcoxon,0.00391,-1.0,correlación biserial de rangos,0.02344,gana
+alfa 0.80,M4 deriva del taller,a_tiempo,SteelPlan completo,Cotizador,18,14.16667,-5.83333,35.55556,0.0,-50.0,100.0,0.00091,Wilcoxon,0.41602,0.30909,correlación biserial de rangos,0.83203,empata
+alfa 0.80,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin QRF,18,3.05556,-5.83333,13.61806,0.0,-35.0,65.0,0.00013,Wilcoxon,0.95312,0.02778,correlación biserial de rangos,0.95312,empata
+alfa 0.80,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin carga del taller,18,3.33333,0.55556,6.94444,0.0,0.0,25.0,0.0,Wilcoxon,0.125,1.0,correlación biserial de rangos,0.375,empata
+alfa 0.80,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin conformal,18,2.5,0.83333,5.0,0.0,0.0,20.0,0.0,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,4.72222,2.22222,7.5,2.5,0.0,20.0,0.00103,Wilcoxon,0.00391,1.0,correlación biserial de rangos,0.02344,gana
+alfa 0.80,M4 deriva del taller,a_tiempo,SteelPlan completo,Sin disponibilidad,18,3.33333,1.11111,5.83333,0.0,0.0,15.0,3e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M4 deriva del taller,extra,SteelPlan completo,Cotizador,18,9.62145,6.97355,12.38336,8.75079,-0.94828,23.15789,0.98174,t pareada,0.0,1.59836,d de Cohen (dz),1e-05,pierde
+alfa 0.80,M4 deriva del taller,extra,SteelPlan completo,Sin QRF,18,1.80923,-0.2259,3.6985,2.34656,-8.01136,9.64912,0.7219,t pareada,0.09905,0.41127,d de Cohen (dz),0.09905,empata
+alfa 0.80,M4 deriva del taller,extra,SteelPlan completo,Sin carga del taller,18,1.20569,0.3608,2.24753,0.0,0.0,6.51515,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.0625,empata
+alfa 0.80,M4 deriva del taller,extra,SteelPlan completo,Sin conformal,18,1.46205,1.19833,1.7355,1.41547,0.45455,2.34848,0.18387,t pareada,0.0,2.40463,d de Cohen (dz),0.0,pierde
+alfa 0.80,M4 deriva del taller,extra,SteelPlan completo,Sin correlación (rho=0),18,2.3548,2.10666,2.61329,2.24728,1.48936,3.50877,0.50278,t pareada,0.0,4.12122,d de Cohen (dz),0.0,pierde
+alfa 0.80,M4 deriva del taller,extra,SteelPlan completo,Sin disponibilidad,18,1.77846,1.52454,2.06651,1.62735,0.96154,3.24561,0.05376,t pareada,0.0,2.91459,d de Cohen (dz),0.0,pierde
+alfa 0.80,M4 deriva del taller,tarde,SteelPlan completo,Cotizador,18,-1.075,-2.06944,-0.19993,0.0,-5.05,1.05,0.0001,Wilcoxon,0.22461,-0.45455,correlación biserial de rangos,0.44922,empata
+alfa 0.80,M4 deriva del taller,tarde,SteelPlan completo,Sin QRF,18,-0.28333,-0.73618,0.0584,0.0,-3.3,0.55,0.0,Wilcoxon,0.74219,-0.16667,correlación biserial de rangos,0.74219,empata
+alfa 0.80,M4 deriva del taller,tarde,SteelPlan completo,Sin carga del taller,18,-0.07222,-0.15833,-0.00556,0.0,-0.65,0.0,0.0,Wilcoxon,0.125,-1.0,correlación biserial de rangos,0.375,empata
+alfa 0.80,M4 deriva del taller,tarde,SteelPlan completo,Sin conformal,18,-0.08889,-0.18056,-0.02222,0.0,-0.7,0.0,0.0,Wilcoxon,0.01562,-1.0,correlación biserial de rangos,0.0625,empata
+alfa 0.80,M4 deriva del taller,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.18056,-0.33333,-0.06667,-0.05,-1.2,0.0,3e-05,Wilcoxon,0.00391,-1.0,correlación biserial de rangos,0.02344,gana
+alfa 0.80,M4 deriva del taller,tarde,SteelPlan completo,Sin disponibilidad,18,-0.13611,-0.23611,-0.05,-0.025,-0.7,0.0,0.00011,Wilcoxon,0.00391,-1.0,correlación biserial de rangos,0.02344,gana
+alfa 0.80,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Cotizador,18,15.0,-5.84028,36.95139,0.0,-60.0,100.0,0.00038,Wilcoxon,0.28906,0.42222,correlación biserial de rangos,0.75,empata
+alfa 0.80,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin QRF,18,3.33333,-1.66667,9.72222,0.0,-10.0,45.0,0.0,Wilcoxon,0.71875,0.2381,correlación biserial de rangos,0.75,empata
+alfa 0.80,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin carga del taller,18,6.11111,0.0,13.88889,0.0,0.0,55.0,0.0,Wilcoxon,0.25,1.0,correlación biserial de rangos,0.75,empata
+alfa 0.80,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin conformal,18,3.05556,0.83333,5.83333,0.0,0.0,20.0,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin correlación (rho=0),18,3.88889,1.11111,7.5,0.0,0.0,25.0,1e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M5 disponibilidad baja,a_tiempo,SteelPlan completo,Sin disponibilidad,18,15.55556,8.05556,23.61111,7.5,0.0,55.0,0.00508,Wilcoxon,0.00098,1.0,correlación biserial de rangos,0.00586,gana
+alfa 0.80,M5 disponibilidad baja,extra,SteelPlan completo,Cotizador,18,10.02653,6.96398,13.16805,10.24901,-0.94828,24.21053,0.22678,t pareada,1e-05,1.41743,d de Cohen (dz),4e-05,pierde
+alfa 0.80,M5 disponibilidad baja,extra,SteelPlan completo,Sin QRF,18,2.43037,1.23501,3.79079,1.93922,-2.72727,10.26316,0.03632,Wilcoxon,0.00053,0.85965,correlación biserial de rangos,0.00107,pierde
+alfa 0.80,M5 disponibilidad baja,extra,SteelPlan completo,Sin carga del taller,18,1.38759,0.40707,2.59856,0.0,0.0,7.10526,2e-05,Wilcoxon,0.03125,1.0,correlación biserial de rangos,0.03125,pierde
+alfa 0.80,M5 disponibilidad baja,extra,SteelPlan completo,Sin conformal,18,1.1601,0.95646,1.35674,1.17059,0.21277,2.12644,0.87414,t pareada,0.0,2.56365,d de Cohen (dz),0.0,pierde
+alfa 0.80,M5 disponibilidad baja,extra,SteelPlan completo,Sin correlación (rho=0),18,1.88292,1.58908,2.16044,1.87195,0.21277,3.21839,0.19194,t pareada,0.0,2.9559,d de Cohen (dz),0.0,pierde
+alfa 0.80,M5 disponibilidad baja,extra,SteelPlan completo,Sin disponibilidad,18,4.82686,4.34846,5.38363,4.3915,3.70968,7.89474,0.00914,Wilcoxon,1e-05,1.0,correlación biserial de rangos,3e-05,pierde
+alfa 0.80,M5 disponibilidad baja,tarde,SteelPlan completo,Cotizador,18,-1.13611,-2.16951,-0.23326,0.0,-5.75,1.1,0.00012,Wilcoxon,0.15625,-0.55556,correlación biserial de rangos,0.46875,empata
+alfa 0.80,M5 disponibilidad baja,tarde,SteelPlan completo,Sin QRF,18,-0.36111,-0.91389,0.02778,0.0,-3.7,0.2,0.0,Wilcoxon,0.4375,-0.42857,correlación biserial de rangos,0.5,empata
+alfa 0.80,M5 disponibilidad baja,tarde,SteelPlan completo,Sin carga del taller,18,-0.14444,-0.30556,0.0,0.0,-1.05,0.0,0.0,Wilcoxon,0.25,-1.0,correlación biserial de rangos,0.5,empata
+alfa 0.80,M5 disponibilidad baja,tarde,SteelPlan completo,Sin conformal,18,-0.08611,-0.16667,-0.02222,0.0,-0.5,0.0,1e-05,Wilcoxon,0.03125,-1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M5 disponibilidad baja,tarde,SteelPlan completo,Sin correlación (rho=0),18,-0.12778,-0.25278,-0.02778,0.0,-0.75,0.0,0.0,Wilcoxon,0.03125,-1.0,correlación biserial de rangos,0.15625,empata
+alfa 0.80,M5 disponibilidad baja,tarde,SteelPlan completo,Sin disponibilidad,18,-0.52778,-0.86111,-0.24167,-0.2,-2.1,0.0,0.00045,Wilcoxon,0.00098,-1.0,correlación biserial de rangos,0.00586,gana
